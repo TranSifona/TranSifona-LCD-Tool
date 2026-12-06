@@ -1,7 +1,7 @@
 <!--
-TranSifona LCD Tool v0.1.7
-仙全鐵螢幕工具v0.1.7
-仙全铁显示屏工具v0.1.7
+TranSifona LCD Tool v0.1.8
+仙全鐵螢幕工具v0.1.8
+仙全铁显示屏工具v0.1.8
 
 This project was created with generative AI assistance
 此工具使用生成式AI技術輔助製作
@@ -11,7 +11,6 @@ More info | 詳細 | 详情 : https://github.com/TranSifona/TranSifona-LCD-Tool
 Managed by TranSifona | 由仙全鐵維護 | 由仙全铁维护
 https://github.com/TranSifona
 https://space.bilibili.com/104383166
-
 -->
 
 <!DOCTYPE html>
@@ -1280,12 +1279,11 @@ https://space.bilibili.com/104383166
               <rect x="2.5" y="4" width="13" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.4" />
             </svg>
             <span id="file-lcd-size" data-i18n="lcdSize">LCD size</span><span data-i18n="lcdSize2"
-              style="color: var(--danger);">This
-              setting will not be exported to JS</span>
+              style="color: var(--danger);">Under testing</span>
           </div>
           <div class="screen-size-inputs">
             <label class="color-label" for="screenWInput" data-i18n="width">Width</label>
-            <input id="screenWInput" type="text" min="0" step="10" value="2000">
+            <input id="screenWInput" type="text" min="0" step="10" value="3000">
             <label class="color-label" for="screenHInput" data-i18n="height">Height</label>
             <input id="screenHInput" type="text" min="0" step="10" value="400">
           </div>
@@ -1527,7 +1525,7 @@ https://space.bilibili.com/104383166
   </main>
 
   <!-- ======= BOTTOM ======= -->
-  <footer><span data-i18n="footer">版本：0.1.7</span></footer>
+  <footer><span data-i18n="footer">Version: 0.1.8</span></footer>
 
   <!-- ======= EXPORT DIALOGUE ======= -->
   <div id="exportCodeModal" class="modal-overlay">
@@ -1606,7 +1604,7 @@ https://space.bilibili.com/104383166
       let offsetX = 0;
       let offsetY = 0;
 
-      let screenW = 2000;
+      let screenW = 3000;
       let screenH = 400;
 
       const shapes = [];
@@ -3607,7 +3605,7 @@ https://space.bilibili.com/104383166
           sel.id = picker.menuId + 'ModeSelect';
           sel.innerHTML =
             '<option value="fixed">' + (currentLang === 'zht' ? '固定顔色' : currentLang === 'zhs' ? '固定颜色' : 'Fixed colour') + '</option>' +
-              '<option value="dynamic">' + (currentLang === 'zht' ? '跟隨路綫色' : currentLang === 'zhs' ? '跟随路线色' : 'Change with route colour') + '</option>';
+            '<option value="dynamic">' + (currentLang === 'zht' ? '跟隨路綫色' : currentLang === 'zhs' ? '跟随路线色' : 'Change with route colour') + '</option>';
           sel.value = (picker.get() === DYNAMIC) ? 'dynamic' : 'fixed';
           menuEl.appendChild(sel);
         }
@@ -3757,7 +3755,7 @@ https://space.bilibili.com/104383166
       /* ---------- export / import ---------- */
       document.getElementById('exportBtn').addEventListener('click', () => {
         const data = JSON.stringify(
-          { app: 'TranSifona LCD Tool', version: '0.1.7', shapes, bgColor, screenW, screenH },
+          { app: 'TranSifona LCD Tool', version: '0.1.8', shapes, bgColor, screenW, screenH },
           (key, value) => (key === 'img' ? undefined : value),
           2
         );
@@ -3925,123 +3923,360 @@ https://space.bilibili.com/104383166
         if (!ok) return;
 
         const lines = [];
-        if (currentLang === 'zhs')
-          lines.push(`// 使用《仙全铁显示屏工具》制作，更多资源请浏览：`);
-        lines.push(`// Made with TranSifona LCD Tool. For more resources, visit:`);
-        if (currentLang === 'zht')
-          lines.push(`// 使用《TranSifona仙全鐵螢幕工具》製作，更多資料請瀏覽：`);
-        lines.push(`// https://transifona.pages.dev/?lang=${currentLang}`);
-        lines.push(`// https://github.com/TranSifona/JavaScript-Tutorial-for-MTR-mod/wiki/`);
+
+        // intro
+        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Made with TranSifona LCD Tool | 使用《TranSifona仙全鐵螢幕工具》製作`);
+        if (currentLang === 'zhs') lines.push(`// 使用《仙全铁显示屏工具》制作 | Made with TranSifona LCD Tool`);
+        if (exportWithBase) {
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// For best results, use this resource pack: | 欲實現最佳效果，請使用以下資源包：`);
+          if (currentLang === 'zhs') lines.push(`// 如要体验最佳效果，请使用以下资源包：| For best results, use this resource pack:`);
+          lines.push(`// https://modrinth.com/resourcepack/mtr-mod-m-train-with-infopanels`);
+        }
+        else {
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// You've chosen "export with graphics only". You need to find and copy suitable code by yourself | 你選擇了「僅導出圖形部分程式碼」，請自行複製適合的程式碼`);
+          if (currentLang === 'zhs') lines.push(`// 你选择了“仅导出图形部分代码”，请自行复制合适的代码 | You've chosen "export with graphics only". You need to find and copy suitable code by yourself`);
+        }
+        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// More resources and tools: | 更多研究資料、實用工具等：`);
+        if (currentLang === 'zhs') lines.push(`// 更多仙全铁研究资源、实用工具等：| More resources and tools:`);
+        lines.push(`// https://transifona.pages.dev`);
+
         lines.push(``);
 
+        // player customisation
         if (exportWithBase) {
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Player customisation | 玩家自訂選項`);
+          if (currentLang === 'zhs') lines.push(`// 玩家自定义选项 | Player customisation`);
+
+          lines.push(`const SHOW_MESSAGE = true;`);
+          if (exportWithRouteData) {
+            lines.push(`const CUSTOM_DOOR_DATA = [`);
+            lines.push(`  "both",`);
+            lines.push(`  "left",`);
+            lines.push(`  "right"`);
+            lines.push(`];`);
+            lines.push(`const USE_CUSTOM_DOOR_DATA = false;`);
+            lines.push(`const USE_FIXED_MAP = false;`);
+          }
+          lines.push(`const BRIGHTNESS = 90;`);
+
+          lines.push(``);
+        }
+
+        // import external resources
+        if (exportWithBase) {
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Import external resources | 載入外部資源`);
+          if (currentLang === 'zhs') lines.push(`// 导入外部资源 | Import external resources`);
+
           lines.push(`importPackage(java.awt);`);
           lines.push(`importPackage(java.awt.geom);`);
           lines.push(`importPackage(java.lang.math);`);
-          lines.push(``);
           lines.push(`include(Resources.id("mtrsteamloco:scripts/display_helper.js"));`);
+
           lines.push(``);
-          lines.push(`let infoPanelConfig = {`);
+        }
+
+        // global constants and variables
+        if (exportWithBase) {
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Global constants and variables | 全局常數及變量`);
+          if (currentLang === 'zhs') lines.push(`// 全局常数与变量 | Global constants and variables`);
+
+          if (exportWithRouteData) {
+            lines.push(`let CANT_GET_MTR_VER = false, CANT_CALC_SCREEN = false;`);
+
+            lines.push(`let MTR_VER_FULL = "";`);
+            lines.push(`let MTR_VER = 3;`);
+            lines.push(`try {`);
+            lines.push(`  MTR_VER_FULL = String(Resources.getMTRVersion());`);
+            lines.push(`  MTR_VER = parseInt(/^(\d+)/.exec(MTR_VER_FULL)[1], 10);`);
+            lines.push(`}`);
+            lines.push(`catch {`);
+            lines.push(`  CANT_GET_MTR_VER = true;`);
+            lines.push(`}`);
+            lines.push(`const IS_MTR4 = MTR_VER >= 4;`);
+
+            lines.push(`let routePlats = [], prevRoutePlats = [];`);
+            lines.push(`let hasPrevRoutePlats = false, reverseMap = false;`);
+          }
+          else {
+            lines.push(`let CANT_CALC_SCREEN = false;`);
+          }
+
+          lines.push(``);
+        }
+
+        // screen configurations
+        if (exportWithBase) {
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Screen configurations | 螢幕參數`);
+          if (currentLang === 'zhs') lines.push(`// 显示屏参数 | Screen configurations`);
+
+          lines.push(`let move = { x: 0.0, y: 0.0, z: 0.0 };`);
+          lines.push(`if (false) { // reserved code`);
+          lines.push(`  move.x = 0.07;`);
+          lines.push(`  move.y = 0.004;`);
+          lines.push(`}`);
+
+          let RML = {
+            UL: { x: 0.623, y: 2.109, z: -0.75 },
+            BR: { x: 0.798, y: 2.008, z: 0.75 }
+          }
+
+          lines.push(`let routeMapLeftConfig = {`);
           lines.push(`  "version": 1,`);
-          lines.push(`  "texSize": [2000, 400],`);
+          lines.push(`  "texSize": [${screenW}, ${screenH}],`);
           lines.push(`  "slots": [`);
           lines.push(`    {`);
-          lines.push(`      "name": "info-panel",`);
-          lines.push(`      "texArea": [0, 0, 2000, 400],`);
+          lines.push(`      "name": "route-map-left",`);
+          lines.push(`      "texArea": [0, 0, ${screenW}, ${screenH}],`);
           lines.push(`      "pos": [`);
           lines.push(`        [`);
-          lines.push(`          [0.6595, 2.088, -0.4],`);
-          lines.push(`          [0.7775, 2.02, -0.4],`);
-          lines.push(`          [0.7775, 2.02, 0.4],`);
-          lines.push(`          [0.6595, 2.088, 0.4]`);
-          lines.push(`        ],`);
-          lines.push(`        [`);
-          lines.push(`          [-0.6595, 2.088, 0.4],`);
-          lines.push(`          [-0.7775, 2.02, 0.4],`);
-          lines.push(`          [-0.7775, 2.02, -0.4],`);
-          lines.push(`          [-0.6595, 2.088, -0.4]`);
+          lines.push(`          [0.623 - move.x, 2.109 + move.y, ${RML.UL.z * (screenW / 3000)} + move.z],`);
+          lines.push(`          [0.798 - move.x, 2.008 + move.y, ${RML.UL.z * (screenW / 3000)} + move.z],`);
+          lines.push(`          [0.798 - move.x, 2.008 + move.y, ${RML.BR.z * (screenW / 3000)} + move.z],`);
+          lines.push(`          [0.623 - move.x, 2.109 + move.y, ${RML.BR.z * (screenW / 3000)} + move.z]`);
           lines.push(`        ]`);
           lines.push(`      ],`);
           lines.push(`      "offsets": [`);
-          lines.push(`        [0.0, 0.0, 7.5],`);
-          lines.push(`        [0.0, 0.0, 2.5],`);
-          lines.push(`        [0.0, 0.0, -2.5],`);
-          lines.push(`        [0.0, 0.0, -7.5]`);
+          lines.push(`        [0.0, 0.0, 10.0],`);
+          lines.push(`        [0.0, 0.0, 5.0],`);
+          lines.push(`        [0.0, 0.0, 0.0],`);
+          lines.push(`        [0.0, 0.0, -5.0],`);
+          lines.push(`        [0.0, 0.0, -10.0]`);
           lines.push(`      ]`);
           lines.push(`    }`);
           lines.push(`  ]`);
           lines.push(`};`);
-          lines.push(``);
 
-          lines.push(`var infoPanelGenerator = new DisplayHelper(infoPanelConfig);`);
-          lines.push(``);
-          lines.push(`function create(ctx, state, train) {`);
-          lines.push(`  state.refreshRate = new RateLimit(0.05);`);
-          lines.push(`  state.infoPanelCycle = new CycleTracker(["off", 0.5, "on", 0.5]);`);
-          lines.push(`  state.infoPanel = infoPanelGenerator.create();`);
+          lines.push(`let routeMapRightConfig = {`);
+          lines.push(`  "version": 1,`);
+          lines.push(`  "texSize": [${screenW}, ${screenH}],`);
+          lines.push(`  "slots": [`);
+          lines.push(`    {`);
+          lines.push(`      "name": "route-map-right",`);
+          lines.push(`      "texArea": [0, 0, ${screenW}, ${screenH}],`);
+          lines.push(`      "pos": [`);
+          lines.push(`        [`);
+          lines.push(`          [-0.623 + move.x, 2.109 + move.y, ${-RML.UL.z * (screenW / 3000)} + move.z],`);
+          lines.push(`          [-0.798 + move.x, 2.008 + move.y, ${-RML.UL.z * (screenW / 3000)} + move.z],`);
+          lines.push(`          [-0.798 + move.x, 2.008 + move.y, ${-RML.BR.z * (screenW / 3000)} + move.z],`);
+          lines.push(`          [-0.623 + move.x, 2.109 + move.y, ${-RML.BR.z * (screenW / 3000)} + move.z]`);
+          lines.push(`        ]`);
+          lines.push(`      ],`);
+          lines.push(`      "offsets": [`);
+          lines.push(`        [0.0, 0.0, 10.0],`);
+          lines.push(`        [0.0, 0.0, 5.0],`);
+          lines.push(`        [0.0, 0.0, 0.0],`);
+          lines.push(`        [0.0, 0.0, -5.0],`);
+          lines.push(`        [0.0, 0.0, -10.0]`);
+          lines.push(`      ]`);
+          lines.push(`    }`);
+          lines.push(`  ]`);
+          lines.push(`};`);
+
+          lines.push(`var routeMapLeftGenerator, routeMapRightGenerator;`);
+          lines.push(`try {`);
+          lines.push(`  routeMapLeftGenerator = new DisplayHelper(routeMapLeftConfig);`);
+          lines.push(`  routeMapRightGenerator = new DisplayHelper(routeMapRightConfig);`);
           lines.push(`}`);
-          lines.push(``);
-          lines.push(`function render(ctx, state, train) {`);
-          lines.push(`  let g = state.infoPanel.graphicsFor("info-panel");`);
-          lines.push(`  g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);`);
-          lines.push(`  if (state.refreshRate.shouldUpdate()) {`);
-          lines.push(``);
-          lines.push(`    state.infoPanelCycle.tick();`);
-          lines.push(``);
-
-          if (exportWithRouteData) {
-            lines.push(`    let terminus = "";`);
-            lines.push(`    let routeName = "";`);
-            lines.push(`    let routeColor = Color(0, 0, 0, 0);`);
-            lines.push(`    let nextStopIndex = 0;`);
-            lines.push(`    let distancePassed = 0;`);
-            lines.push(`    let speed = 0;`);
-            lines.push(`    let routePlats = train.getThisRoutePlatforms();`);
-            lines.push(`    if (routePlats != undefined && routePlats[routePlats.size() - 1] != undefined) {`);
-            lines.push(`      terminus = routePlats[routePlats.size() - 1].station.name;`);
-            lines.push(`      routeName = routePlats[routePlats.size() - 1].route.name;`);
-            lines.push(`      routeColor = Color(routePlats[routePlats.size() - 1].route.color);`);
-            lines.push(`    }`);
-
-            lines.push(`    if (train.getThisRoutePlatformsNextIndex() != undefined)`);
-            lines.push(`      nextStopIndex = train.getThisRoutePlatformsNextIndex();`);
-            lines.push(`    if (train.railProgress() != undefined)`);
-            lines.push(`      distancePassed = train.railProgress();`);
-            lines.push(``);
-            lines.push(`    let hasArrived = false;`);
-            lines.push(`    if (routePlats != undefined && nextStopIndex < routePlats.size()) {`);
-            lines.push(`      distanceOfPlatFromStart = routePlats.get(nextStopIndex).distance;`);
-            lines.push(`      hasArrived = (distancePassed >= distanceOfPlatFromStart - 50 && distancePassed <= distanceOfPlatFromStart);`);
-            lines.push(`    }`);
-            lines.push(`    speed = train.speed();`);
-
-            lines.push(`    let allPlats = train.getAllPlatforms();`);
-            lines.push(`    let allPlatsNextIndex = train.getAllPlatformsNextIndex();`);
-            lines.push(`    let isNextToDepot = false;`);
-            lines.push(`    let isGoingToDepot = false;`);
-            lines.push(`    isNextToDepot = ((allPlatsNextIndex === allPlats.size() - 1) && hasArrived);`);
-            lines.push(`    isGoingToDepot = (allPlatsNextIndex > allPlats.size() - 1);`);
-            lines.push(``);
-            lines.push(`    DrawInfoPanel(g, state, routePlats, nextStopIndex, hasArrived, terminus, routeName, routeColor, speed, isNextToDepot, isGoingToDepot);`);
-          }
-          else
-            lines.push(`    DrawInfoPanel(g, state);`);
-          lines.push(`    state.infoPanel.upload();`);
-          lines.push(`  }`);
-          lines.push(`  for (let i = 0; i < train.trainCars(); i++) {`);
-          lines.push(`    ctx.drawCarModel(state.infoPanel.model, i, null);`);
-          lines.push(`  }`);
+          lines.push(`catch {`);
+          lines.push(`  CANT_CALC_SCREEN = true;`);
           lines.push(`}`);
-          lines.push(``);
-          lines.push(`function dispose(ctx, state, train) {`);
-          lines.push(`  state.infoPanel.close();`);
-          lines.push(`}`);
+
           lines.push(``);
         }
 
+        // set up rendering tools
+        if (exportWithBase) {
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Set up rendering tools | 調取渲染工具`);
+          if (currentLang === 'zhs') lines.push(`// 调用渲染工具 | Set up rendering tools`);
+
+          lines.push(`function create(ctx, state, train) {`);
+          lines.push(`  if (SHOW_MESSAGE) MinecraftClient.displayMessage("TranSifona: To hide error info, go to PLAYER CUSTOMISATION in main.js", false);`);
+          if (exportWithRouteData) {
+            lines.push(`  if (CANT_GET_MTR_VER)`);
+            lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error C1: Can't get MTR mod version. Perhaps you're using a modified MTR mod?", false);`);
+          }
+          lines.push(`  if (MODEL == undefined)`);
+          lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error D1: Can't get train type. Default screen position will be used", false);`);
+          lines.push(`  if (CANT_CALC_SCREEN)`);
+          lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error D2: Can't calculate screen size or position. Please check 1. All screen configurations are correct; 2. You're not using modified MTR mod", false);`);
+
+
+          lines.push(`  state.refreshRate = new RateLimit(0.05);`);
+          lines.push(`  state.onOffCycle = new CycleTracker(["off", 0.5, "on", 0.5]);`);
+          lines.push(`  state.routeMapLeft = routeMapLeftGenerator.create();`);
+          lines.push(`  state.routeMapRight = routeMapRightGenerator.create();`);
+          lines.push(`}`);
+
+          lines.push(``);
+        }
+
+        // main part of rendering
+        if (exportWithBase) {
+
+          lines.push(`function render(ctx, state, train) {`);
+          lines.push(`  let gRML, gRMR;`);
+          lines.push(`  try {`);
+          lines.push(`    gRML = state.routeMapLeft.graphicsFor("route-map-left");`);
+          lines.push(`    gRMR = state.routeMapRight.graphicsFor("route-map-right");`);
+          lines.push(`  }`);
+          lines.push(`  catch {`);
+          lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error E1: Can't use graphicsFor. Please try riding a few stops, then refresh route and clear vehicles", false);`);
+          lines.push(`  }`);
+          lines.push(`  try {`);
+          lines.push(`    gRML.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);`);
+          lines.push(`    gRMR.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);`);
+          lines.push(`  }`);
+          lines.push(`  catch {`);
+          lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error E2: Can't use setRenderingHint. Please try riding a few stops, then refresh route and clear vehicles", false);`);
+          lines.push(`  }`);
+
+          lines.push(`  if (state.refreshRate.shouldUpdate()) {`);
+          lines.push(`    state.onOffCycle.tick();`);
+
+          // read game data
+          if (exportWithRouteData) {
+            if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Read game data | 讀取游戲資料`);
+            if (currentLang === 'zhs') lines.push(`// 读取游戏数据 | Read game data`);
+
+            lines.push(`    let distancePassed = 0;`);
+            lines.push(`    try {`);
+            lines.push(`      distancePassed = train.railProgress();`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H1: Can't get distance passed", false);`);
+            lines.push(`    }`);
+            lines.push(`    try {`);
+            lines.push(`      routePlats = train.getThisRoutePlatforms();`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H2: Can't get list of platforms on current route", false);`);
+            lines.push(`    }`);
+
+            lines.push(`    let nextStopIndex = 0;`);
+            lines.push(`    if (train.getThisRoutePlatformsNextIndex() != undefined)`);
+            lines.push(`      try {`);
+            lines.push(`        nextStopIndex = train.getThisRoutePlatformsNextIndex();`);
+            lines.push(`      }`);
+            lines.push(`      catch {`);
+            lines.push(`        if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H3: Can't get index of nearest stop ahead on current route", false);`);
+            lines.push(`      }`);
+
+            lines.push(`    let hasArrived = false;`);
+            lines.push(`    if (nextStopIndex < routePlats.size()) {`);
+            lines.push(`      try {`);
+            lines.push(`        distanceOfPlatFromStart = routePlats.get(nextStopIndex).distance;`);
+            lines.push(`      }`);
+            lines.push(`      catch {`);
+            lines.push(`        if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H4: Can't get platform's distance from depot", false);`);
+            lines.push(`      }`);
+            lines.push(`      hasArrived = (distancePassed >= distanceOfPlatFromStart - 40 && distancePassed <= distanceOfPlatFromStart + 20);`);
+            lines.push(`    }`);
+            lines.push(`    else if (nextStopIndex >= routePlats.size())`);
+            lines.push(`      hasArrived = true;`);
+
+            lines.push(`    let allPlats = [];`);
+            lines.push(`    try {`);
+            lines.push(`      allPlats = train.getAllPlatforms();`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H5: Can't get list of platforms on full journey", false);`);
+            lines.push(`    }`);
+
+            lines.push(`    let allPlatsNextIndex = 0;`);
+            lines.push(`    if (train.getAllPlatformsNextIndex() != undefined)`);
+            lines.push(`      try {`);
+            lines.push(`        allPlatsNextIndex = train.getAllPlatformsNextIndex();`);
+            lines.push(`      }`);
+            lines.push(`      catch {`);
+            lines.push(`        if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H6: Can't get index of nearest stop ahead on full journey", false);`);
+            lines.push(`      }`);
+
+            lines.push(`    if (USE_FIXED_MAP && !hasPrevRoutePlats && allPlatsNextIndex === 1) {`);
+            lines.push(`      prevRoutePlats = routePlats;`);
+            lines.push(`      hasPrevRoutePlats = true;`);
+            lines.push(`    }`);
+            lines.push(`    if (allPlatsNextIndex === 0) {`);
+            lines.push(`      hasPrevRoutePlats = false;`);
+            lines.push(`    }`);
+            lines.push(`    if (USE_FIXED_MAP) {`);
+            lines.push(`      reverseMap = (nextStopIndex !== allPlatsNextIndex && hasPrevRoutePlats);`);
+            lines.push(`    }`);
+            lines.push(`    if (USE_FIXED_MAP && reverseMap) {`);
+            lines.push(`      routePlats = prevRoutePlats;`);
+            lines.push(`    }`);
+
+            lines.push(`    let isNextDepot = false;`);
+            lines.push(`    isNextDepot = ((allPlatsNextIndex === allPlats.size() - 1) && hasArrived);`);
+            lines.push(`    let isInDepot = false;`);
+            lines.push(`    isInDepot = (allPlatsNextIndex === 0 && !hasArrived) || (allPlatsNextIndex >= allPlats.size());`);
+
+            lines.push(`    let shouldShowNextRoute = false;`);
+            lines.push(`    let nextRoutePlats = [];`);
+            lines.push(`    if (IS_MTR4) {`);
+            lines.push(`      shouldShowNextRoute = (nextStopIndex === routePlats.length - 1 && hasArrived && !isNextDepot);`);
+            lines.push(`      if (!USE_FIXED_MAP)`);
+            lines.push(`        try {`);
+            lines.push(`          nextRoutePlats = train.getNextRoutePlatforms();`);
+            lines.push(`        }`);
+            lines.push(`        catch {`);
+            lines.push(`          if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H7: Can't get list of platforms on next route", false);`);
+            lines.push(`        }`);
+            lines.push(`    }`);
+
+            lines.push(`    let door = "none";`);
+            lines.push(`    if (USE_CUSTOM_DOOR_DATA) {`);
+            lines.push(`      if (allPlatsNextIndex < allPlats.size())`);
+            lines.push(`        try {`);
+            lines.push(`          door = CUSTOM_DOOR_DATA[allPlatsNextIndex];`);
+            lines.push(`        }`);
+            lines.push(`        catch {`);
+            lines.push(`          if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H8: Amount of custom door opening list items is different from number of platforms on full journey", false);`);
+            lines.push(`        }`);
+            lines.push(`    }`);
+            lines.push(`    else {`);
+            lines.push(`      for (let i = 0; i < train.trainCars(); i++) {`);
+            lines.push(`        if (train.doorLeftOpen[i] && train.doorRightOpen[i])`);
+            lines.push(`          door = "both";`);
+            lines.push(`        else if (train.doorLeftOpen[i])`);
+            lines.push(`          door = "left";`);
+            lines.push(`        else if (train.doorRightOpen[i])`);
+            lines.push(`          door = "right";`);
+            lines.push(`      }`);
+            lines.push(`    }`);
+
+            lines.push(`    DrawScreen(gRML, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, "left");`);
+            lines.push(`    DrawScreen(gRMR, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, "right");`);
+          }
+
+          else {
+            lines.push(`    DrawScreen(gRML, state);`);
+            lines.push(`    DrawScreen(gRMR, state);`);
+          }
+
+          lines.push(`    state.routeMapLeft.upload();`);
+          lines.push(`    state.routeMapRight.upload();`);
+          lines.push(`  }`);
+
+          lines.push(`  for (let i = 0; i < train.trainCars(); i++) {`);
+          lines.push(`    ctx.drawCarModel(state.routeMapLeft.model, i, null);`);
+          lines.push(`    ctx.drawCarModel(state.routeMapRight.model, i, null);`);
+          lines.push(`  }`);
+          lines.push(`}`);
+
+          lines.push(`function dispose(ctx, state, train) {`);
+          lines.push(`  state.routeMapLeft.close();`);
+          lines.push(`  state.routeMapRight.close();`);
+          lines.push(`}`);
+
+          lines.push(``);
+        }
+
+        // constants for graphic styles
+        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Constants for graphic styles | 圖形風格常數`);
+        if (currentLang === 'zhs') lines.push(`// 图形样式常数 | Constants for graphic styles`);
+
         lines.push(`const SERIF = Resources.getSystemFont("Noto Serif"),`);
         lines.push(`  SANS = Resources.getSystemFont("Noto Sans");`);
-        lines.push(``);
 
         lines.push(`let img = [];`);
         let imgId = 0;
@@ -4055,76 +4290,40 @@ https://space.bilibili.com/104383166
 
         imgId = 0;
 
+        // draw screen content        
+        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Draw screen content | 繪製螢幕內容`);
+        if (currentLang === 'zhs') lines.push(`// 绘制显示屏内容 | Draw screen content`);
+
         if (exportWithRouteData) {
-          lines.push(`function DrawInfoPanel(g, state, routePlats, nextStopIndex, hasArrived, terminus, routeName, routeColor, speed, isNextToDepot, isGoingToDepot) {`);
-          lines.push(``);
-          lines.push(`  let routeNameZh = "";`);
-          lines.push(`  let routeNameEn = "";`);
-          lines.push(`  if (routeName != undefined) {`);
-          lines.push(`    routeNameZh = TextUtil.getCjkParts(routeName);`);
-          lines.push(`    routeNameEn = TextUtil.getNonCjkParts(routeName);`);
+          lines.push(`function DrawScreen(g, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, side) {`);
+
+          lines.push(`  let onOffNow = "off";`);
+          lines.push(`  try {`);
+          lines.push(`    onOffNow = state.onOffCycle.stateNow();`);
           lines.push(`  }`);
-          lines.push(``);
-
-          lines.push(`  let dest = "";`);
-          lines.push(`  let destZh = "";`);
-          lines.push(`  let destEn = "";`);
-          lines.push(`  if (terminus != undefined) {`);
-          lines.push(`    dest = terminus;`);
-          lines.push(`    destZh = TextUtil.getCjkParts(dest);`);
-          lines.push(`    destEn = TextUtil.getNonCjkParts(dest);`);
+          lines.push(`  catch {`);
+          lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L1: Can't get LED on/off state. Have you named the states correctly in onOffCycle?", false);`);
           lines.push(`  }`);
-          lines.push(``);
 
-          lines.push(`  let next = "";`);
-          lines.push(`  let nextZh = "";`);
-          lines.push(`  let nextEn = "";`);
-          lines.push(`  let next2 = "";`);
-          lines.push(`  let next2Zh = "";`);
-          lines.push(`  let next2En = "";`);
-          lines.push(`  if (routePlats[nextStopIndex] != undefined) {`);
-          lines.push(`    next = routePlats[nextStopIndex].station.name;`);
-          lines.push(`    nextZh = TextUtil.getCjkParts(next);`);
-          lines.push(`    nextEn = TextUtil.getNonCjkParts(next);`);
-          lines.push(`    if (routePlats[nextStopIndex + 1] != undefined) {`);
-          lines.push(`      next2 = routePlats[nextStopIndex + 1].station.name;`);
-          lines.push(`      next2Zh = hasArrived ? TextUtil.getCjkParts(next2) : "";`);
-          lines.push(`      next2En = hasArrived ? TextUtil.getNonCjkParts(next2) : "";`);
-          lines.push(`    }`);
+          lines.push(`  let plats = (shouldShowNextRoute && !USE_FIXED_MAP) ? nextRoutePlats : routePlats;`);
+          lines.push(`  if (hasArrived && isNextDepot && !USE_FIXED_MAP)`);
+          lines.push(`    prevRoutePlats = routePlats;`);
+          lines.push(`  if (isInDepot && nextStopIndex === routePlats.length)`);
+          lines.push(`    plats = prevRoutePlats;`);
+
+          lines.push(`  let routeName = "";`);
+          lines.push(`  let routeColor = Color(0, 0, 0, 0);`);
+          lines.push(`  if (plats[1] != undefined && plats[1].route != undefined) {`);
+          lines.push(`    routeName = plats[1].route.name;`);
+          lines.push(`    routeColor = Color(plats[1].route.color);`);
           lines.push(`  }`);
-          lines.push(``);
-
-          lines.push(`  let nextTxZh = "";`);
-          lines.push(`  let nextTxEn = "";`);
-          lines.push(`  let next2TxZh = "";`);
-          lines.push(`  let next2TxEn = "";`);
-          lines.push(`  nextTxZh = hasArrived ? "已到達" : "下一站";`);
-          lines.push(`  nextTxEn = hasArrived ? "Now at" : "Next is";`);
-          lines.push(`  next2TxZh = hasArrived ? "下一站" : "";`);
-          lines.push(`  next2TxEn = hasArrived ? "Next is" : "";`);
-          lines.push(``);
-
-          lines.push(`  if (isGoingToDepot || isNextToDepot) {`);
-          lines.push(`    destZh = "車廠";`);
-          lines.push(`    destEn = "Depot";`);
-          lines.push(`    nextZh = "車廠";`);
-          lines.push(`    nextEn = "Depot";`);
-          lines.push(`  }`);
-          lines.push(``);
-
-          lines.push(`  speed *= 72;`);
-          lines.push(`  speed = Math.round(speed);`);
-          lines.push(``);
         }
         else if (exportWithBase)
-          lines.push(`function DrawInfoPanel(g, state) {`);
+          lines.push(`function DrawScreen(g, state) {`);
         else
-          lines.push(`function DrawInfoPanel(g) {`);
+          lines.push(`function DrawScreen(g) {`);
 
-        lines.push(`  let stroke = [];`);
-        let strokeId = 0;
-        lines.push(``);
-
+        // fill background
         if (bgColor && bgColor !== 'transparent') {
           lines.push(`  g.setColor(Color.decode("${bgColor}"));`);
           lines.push(`  g.fillRect(0, 0, ${screenW}, ${screenH});`);
@@ -4141,7 +4340,7 @@ https://space.bilibili.com/104383166
           hasRMSO = false,
           hasRMTF = false;
 
-        //check for route map style
+        // check for route map style
         for (const s of shapes) {
           if (s.group === 'routeMap') {
             hasRouteMap = true;
@@ -4168,7 +4367,7 @@ https://space.bilibili.com/104383166
           }
         }
 
-        //draw shapes
+        // draw shapes
         for (const s of shapes) {
           const roundX = s.x.toFixed(0),
             roundY = s.y.toFixed(0),
@@ -4189,24 +4388,22 @@ https://space.bilibili.com/104383166
               lines.push(`  g.fill${s.type === 'rect' ? 'Rect' : 'Oval'}(${roundX}, ${roundY}, ${roundW}, ${roundH});`);
             }
             if (hasOutlineColor) {
-              lines.push(`  stroke[${strokeId}] = new BasicStroke(${s.strokeWidth});`);
-              lines.push(`  g.setStroke(stroke[${strokeId}]);`);
-              strokeId++;
+              lines.push(`  g.setStroke(BasicStroke(${s.strokeWidth}));`);
 
               if (isOutlineColorDynamic)
                 lines.push(`  g.setColor(Color(routeColor));`);
               else
-                lines.push(`  g.setColor(Color.decode("${s.outlineColor === 'dynamic' ? '#0faa9b' : s.color}"));`);
+                lines.push(`  g.setColor(Color.decode("${s.outlineColor === 'dynamic' ? '#0faa9b' : s.outlineColor}"));`);
               lines.push(`  g.draw${s.type === 'rect' ? 'Rect' : 'Oval'}(${roundX}, ${roundY}, ${roundW}, ${roundH});`);
             }
           }
 
-          else if (s.type === 'image' && s.group !== 'routeMap') {
+          if (s.type === 'image' && s.group !== 'routeMap') {
             lines.push(`  g.drawImage(img[${imgId}], ${roundX}, ${roundY}, ${roundW}, ${roundH}, null);`);
             imgId++;
           }
 
-          else if (s.type === 'text' && s.group !== 'routeMap') {
+          if (s.type === 'text' && s.group !== 'routeMap') {
             if (hasColor) {
               lines.push(`  g.setFont(${s.font === 'sans' ? 'SANS' : 'SERIF'}.deriveFont(0, ${s.fontSize}));`);
               if (isColorDynamic)
@@ -4220,142 +4417,166 @@ https://space.bilibili.com/104383166
             }
           }
 
-          else if (s.group === 'routeMap' && !routeMapDrawn) {
+          if (s.group === 'routeMap' && !routeMapDrawn) {
             if (exportWithRouteData)
-              lines.push(`  DrawRouteMap(g, routePlats, nextStopIndex, hasArrived, state, routeColor, isNextToDepot, isGoingToDepot);`);
-            else if (exportWithBase)
-              lines.push(`  DrawRouteMap(g, state);`);
+              lines.push(`  g.setColor(Color(routeColor));`);
             else
-              lines.push(`  DrawRouteMap(g);`);
+              lines.push(`  g.setColor(Color.decode("#0faa9b"));`);
+            lines.push(`  g.fillRect(${(screenW - screenW * 0.8) / 2}, ${screenH * 0.5 - 10}, ${screenW * 0.8}, 20);`);
+
+            if (exportWithRouteData) {
+              lines.push(`  let stnGap = 0, stnTextLimit = ${screenW};`);
+              lines.push(`  stnGap = ${screenW * 0.8} / (plats.length - 1);`);
+              lines.push(`  stnTextLimit = Math.min(0.95 * stnGap, 300);`);
+
+              lines.push(`  for (let i = 0, a = 0; i < plats.length; i++, a += stnGap) {`);
+
+              lines.push(`    if (a >= ${(screenW - screenW * 0.8) / 2} + ${screenW * 0.8})`);
+              lines.push(`      break;`);
+
+              lines.push(`    if (plats[i] == undefined || plats[i].station == undefined)`);
+              lines.push(`      continue;`);
+
+              lines.push(`    g.setStroke(BasicStroke(4));`);
+              lines.push(`    g.setColor(Color.decode("#000000"));`);
+              lines.push(`    g.drawOval(185 + a, 185, 30, 30);`);
+
+              lines.push(`    let next = "", nextZh = "", nextEn = "";`);
+              lines.push(`    try {`);
+              lines.push(`      next = plats[i].station.name;`);
+              lines.push(`    }`);
+              lines.push(`    catch {`);
+              lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L2: Can't get station name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+              lines.push(`    }`);
+              lines.push(`    try {`);
+              lines.push(`      nextZh = TextUtil.getCjkParts(next);`);
+              lines.push(`      nextEn = TextUtil.getNonCjkParts(next);`);
+              lines.push(`    }`);
+              lines.push(`    catch {`);
+              lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean station names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+              lines.push(`    }`);
+
+              lines.push(`    g.setColor(Color.decode("#564c61"));`);
+              lines.push(`    g.setFont(SANS.deriveFont(0, 30));`);
+              lines.push(`    let nextZhY = 190 + 80;`);
+              lines.push(`    AlignText(g, nextZh, 185 + a + 15, nextZhY, stnTextLimit, "center");`);
+              lines.push(`    g.setFont(SANS.deriveFont(0, 20));`);
+              lines.push(`    AlignText(g, nextEn, 185 + a + 15, nextZhY + 40, stnTextLimit, "center");`);
+              lines.push(`  }`);
+
+              // door opening text
+              /*
+              lines.push(`  g.setStroke(BasicStroke(4));`);
+              lines.push(`  g.setColor(Color.decode("#000000"));`);
+              lines.push(`  g.drawOval(20, 20, 30, 30);`);
+              lines.push(`  g.setColor(Color.decode("#564c61"));`);
+              lines.push(`  g.setFont(SANS.deriveFont(0, 24));`);
+              lines.push(`  g.drawString("請在這邊落車", 59, 47);`);
+              lines.push(`  g.setFont(SANS.deriveFont(0, 16));`);
+              lines.push(`  g.drawString("Please exit this side", 208, 47);`);
+              */
+
+              lines.push(`  g.setColor(Color(0, 0, 0, 1 - BRIGHTNESS / 100));`);
+              lines.push(`  g.fillRect(0, 0, ${screenW}, ${screenH});`);
+
+              lines.push(`  for (let i = 0, a = 0; i < plats.length; i++, a += stnGap) {`);
+              lines.push(`    if (nextStopIndex === routePlats.size())`);
+              lines.push(`      nextStopIndex--;`);
+              lines.push(`    if (plats === nextRoutePlats)`);
+              lines.push(`      nextStopIndex = 0;`);
+
+              lines.push(`    g.setColor(Color.decode(isInDepot ? "#404040" : a < stnGap * nextStopIndex ? "#e00000" : "#00e0a0"));`);
+              lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (185 + a + 2) : 185 + a + 2, 185 + 2, 26, 26);`);
+              lines.push(`    g.setColor(Color.decode((onOffNow == "on" || hasArrived) ? "#f0a000" : "#404040"));`);
+              lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (185 + stnGap * nextStopIndex + 2) : 185 + stnGap * nextStopIndex + 2, 185 + 2, 26, 26);`);
+              lines.push(`  }`);
+
+              /*
+              lines.push(`  g.fillOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
+              lines.push(`  g.fillOval(${(screenW - screenW * 0.8) / 2 - 15} + stnGap * nextStopIndex, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
+          
+              lines.push(`  let routeMapStnStroke = new BasicStroke(5);`);
+              lines.push(`  g.setStroke(routeMapStnStroke);`);
+              lines.push(`  g.setColor(Color.decode("${routeMapStnOutline}"));`);
+              lines.push(`  g.drawOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
+              lines.push(``);
+          
+              lines.push(`  g.setColor(Color.decode("${routeMapTextFill}"));`);
+              lines.push(`  g.setFont(SANS.deriveFont(0, 30));`);
+              lines.push(`  let nextZhY = 0;`);
+              lines.push(`  nextZhY = ${screenH * 0.5 - 10} + 80;`);
+              lines.push(`  AlignText(g, nextZh, ${(screenW - screenW * 0.8) / 2 - 15} + a + 15, nextZhY, stnTextLimit, "center");`);
+              lines.push(`  g.setFont(SANS.deriveFont(0, 20));`);
+              lines.push(`  AlignText(g, nextEn, ${(screenW - screenW * 0.8) / 2 - 15} + a + 15, nextZhY + 40, stnTextLimit, "center");`);
+              */
+
+              // door opening light
+              /*
+              lines.push(`  g.setColor(Color.decode("#404040"));`);
+              lines.push(`  if (door === "both")`);
+              lines.push(`    g.setColor(Color.decode("#f0a000"));`);
+              lines.push(`  else if (door === "left") {`);
+              lines.push(`    if (side === "left")`);
+              lines.push(`      g.setColor(Color.decode("#f0a000"));`);
+              lines.push(`  }`);
+              lines.push(`  else if (door === "right") {`);
+              lines.push(`    if (side === "right")`);
+              lines.push(`      g.setColor(Color.decode("#f0a000"));`);
+              lines.push(`  }`);
+              lines.push(`  g.fillOval(22, 22, 26, 26);`);
+              */
+            }
+
             routeMapDrawn = true;
           }
         }
         lines.push(`}`);
         lines.push(``);
 
-        if (hasRouteMap) {
-          //screenW = 2000;
-          //screenH = 400;
-          if (exportWithRouteData)
-            lines.push(`function DrawRouteMap(g, routePlats, nextStopIndex, hasArrived, state, routeColor, isNextToDepot, isGoingToDepot) {`);
-          else if (exportWithBase)
-            lines.push(`function DrawRouteMap(g, state) {`);
-          else
-            lines.push(`function DrawRouteMap(g) {`);
-          lines.push(``);
-          if (exportWithRouteData || exportWithBase) {
-            lines.push(`  let contentNow = state.infoPanelCycle.stateNow();`);
-            lines.push(``);
-          }
-          if (exportWithRouteData)
-            lines.push(`  g.setColor(Color(routeColor));`);
-          else
-            lines.push(`  g.setColor(Color.decode("#0faa9b"));`);
-          lines.push(`  g.fillRect(${(screenW - screenW * 0.8) / 2}, ${screenH * 0.5 - 10}, ${screenW * 0.8}, 20);`);
-          lines.push(``);
-
-          if (exportWithRouteData) {
-            lines.push(`  let stnGap = 0;`);
-            lines.push(`  let stnTextLimit = ${screenW};`);
-            lines.push(`  stnGap = ${screenW * 0.8} / (routePlats.length - 1);`);
-            lines.push(`  stnTextLimit = 0.95 * stnGap;`);
-            //TO-DO: first station changes
-            //lines.push(`  for (let i = hasArrived ? nextStopIndex : nextStopIndex - 1, a = 0; i <= routePlats.length - 1; i++, a += stnGap) {`);
-            lines.push(`  for (let i = 0, a = 0; i <= routePlats.length - 1; i++, a += stnGap) {`);
-            lines.push(``);
-            lines.push(`    if (a >= ${(screenW - screenW * 0.8) / 2} + ${screenW * 0.8})`);
-            lines.push(`    break;`);
-            lines.push(``);
-
-            lines.push(`    if (routePlats[i] == undefined)`);
-            lines.push(`    continue;`);
-            lines.push(`    let next = "";`);
-            lines.push(`    let nextZh = "";`);
-            lines.push(`    let nextEn = "";`);
-            lines.push(`    next = routePlats[i].station.name;`);
-            lines.push(`    nextZh = TextUtil.getCjkParts(next);`);
-            lines.push(`    nextEn = TextUtil.getNonCjkParts(next);`);
-            lines.push(``);
-
-            //lines.push(`  g.setColor(Color.decode("${routeMapStnFill}"));`);
-            lines.push(`  g.setColor(Color.decode(a < stnGap * nextStopIndex ? "#ff0000" : "#00ffc0"));`);
-            lines.push(`  g.fillOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
-
-            //highlight next / current station
-            lines.push(`  g.setColor(Color.decode(contentNow == "off" ? "#404040" : "#f5c542"));`);
-            lines.push(`  g.fillOval(${(screenW - screenW * 0.8) / 2 - 15} + stnGap * nextStopIndex, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
-
-            lines.push(`  let routeMapStnStroke = new BasicStroke(5);`);
-            lines.push(`  g.setStroke(routeMapStnStroke);`);
-            lines.push(`  g.setColor(Color.decode("${routeMapStnOutline}"));`);
-            lines.push(`  g.drawOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
-            lines.push(``);
-
-            lines.push(`  g.setColor(Color.decode("${routeMapTextFill}"));`);
-            lines.push(`  g.setFont(SANS.deriveFont(0, 30));`);
-            lines.push(`  let nextZhY = 0;`);
-            lines.push(`  nextZhY = ${screenH * 0.5 - 10} + 80;`);
-            lines.push(`  AlignText(g, nextZh, ${(screenW - screenW * 0.8) / 2 - 15} + a + 15, nextZhY, stnTextLimit, "center");`);
-            lines.push(`  g.setFont(SANS.deriveFont(0, 20));`);
-            lines.push(`  AlignText(g, nextEn, ${(screenW - screenW * 0.8) / 2 - 15} + a + 15, nextZhY + 40, stnTextLimit, "center");`);
-
-            lines.push(`  }`);
-          }
-          else {
-            lines.push(`  let stnTextLimit = ${screenW};`);
-            lines.push(``);
-
-            lines.push(`  g.setColor(Color.decode("#ffffff"));`);
-            lines.push(`  g.fillOval(${(screenW - screenW * 0.8) / 2 - 15}, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
-            lines.push(``);
-
-            lines.push(`  let routeMapStnStroke = new BasicStroke(5);`);
-            lines.push(`  g.setStroke(routeMapStnStroke);`);
-            lines.push(`  g.setColor(Color.decode("${routeMapStnOutline}"));`);
-            lines.push(`  g.drawOval(${(screenW - screenW * 0.8) / 2 - 15}, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
-            lines.push(``);
-
-            lines.push(`  g.setColor(Color.decode("${routeMapTextFill}"));`);
-            lines.push(`  g.setFont(SANS.deriveFont(0, 30));`);
-            lines.push(`  let nextZhY = 0;`);
-            lines.push(`  nextZhY = ${screenH * 0.5 - 10} + 80;`);
-            lines.push(`  AlignText(g, "下一站", ${(screenW - screenW * 0.8) / 2 - 15} + 15, nextZhY, stnTextLimit, "center");`);
-            lines.push(`  g.setFont(SANS.deriveFont(0, 20));`);
-            lines.push(`  AlignText(g, "Next station", ${(screenW - screenW * 0.8) / 2 - 15} + 15, nextZhY + 40, stnTextLimit, "center");`);
-          }
-          lines.push(`}`);
-          lines.push(``);
-        }
-
-        lines.push(`function AlignText(g, text, x, y, xLimit, align) {`);
-        lines.push(`  let xNew = 0;`);
-        lines.push(`  let yNew = 0;`);
-        lines.push(`  widthNow = g.getFontMetrics().stringWidth(text);`);
+        // useful functions
+        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Useful functions | 實用函數`);
+        if (currentLang === 'zhs') lines.push(`// 实用函数 | Useful functions`);
         lines.push(``);
-        lines.push(`  if (xLimit > 0 && widthNow > xLimit) {`);
-        lines.push(`    transform0 = g.getTransform();`);
-        lines.push(`    g.scale(xLimit / widthNow, 1);`);
-        lines.push(`    x /= xLimit / widthNow;`);
+
+        // A function that aligns text to left / center / right, and squeezes it to a certain width
+        if (currentLang === 'zhs') lines.push(`// 该函数用于调整文字对齐方式（左/中/右），并将文字压缩到规定的宽度以内`);
+        lines.push(`// A function that aligns text to left / center / right, and squeezes it to a certain width`);
+        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// 此函數會將文字對齊於左/中/右，並壓縮至指定的闊度以內`);
+        lines.push(`function AlignText(g, text, x, y, wLimit, align) {`);
+        lines.push(`  let xNew = 0, yNew = 0, wNow = 0, wNew = 0;`);
+        lines.push(`  try {`);
+        lines.push(`    wNow = g.getFontMetrics().stringWidth(text);`);
         lines.push(`  }`);
-        lines.push(``);
-        lines.push(`  widthNew = g.getFontMetrics().stringWidth(text);`);
+        lines.push(`  catch {`);
+        lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error M2: Can't read text for AlignText. Make sure the text you used is really text", false);`);
+        lines.push(`  }`);
+        lines.push(`  if (wLimit > 0 && wNow > wLimit) {`);
+        lines.push(`    transform0 = g.getTransform();`);
+        lines.push(`    g.scale(wLimit / wNow, 1);`);
+        lines.push(`    x /= wLimit / wNow;`);
+        lines.push(`  }`);
+        lines.push(`  try {`);
+        lines.push(`    wNew = g.getFontMetrics().stringWidth(text);`);
+        lines.push(`  }`);
+        lines.push(`  catch {`);
+        lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error M2: Can't read text for AlignText. Make sure the text you used is really text", false);`);
+        lines.push(`  }`);
         lines.push(`  if (align === "center")`);
-        lines.push(`    xNew = x - widthNew / 2;`);
+        lines.push(`    xNew = x - wNew / 2;`);
         lines.push(`  else if (align === "right")`);
-        lines.push(`    xNew = x - widthNew;`);
+        lines.push(`    xNew = x - wNew;`);
         lines.push(`  else`);
-        lines.push(`  xNew = x;`);
-        lines.push(``);
+        lines.push(`    xNew = x;`);
         lines.push(`  yNew = y;`);
-        lines.push(``);
         lines.push(`  g.drawString(text, xNew, yNew);`);
-        lines.push(``);
-        lines.push(`  if (xLimit > 0 && widthNow > xLimit) {`);
-        lines.push(`    g.scale(1 / (xLimit / widthNow), 1);`);
+        lines.push(`  if (wLimit > 0 && wNow > wLimit) {`);
+        lines.push(`    g.scale(1 / (wLimit / wNow), 1);`);
         lines.push(`    g.setTransform(transform0);`);
         lines.push(`  }`);
         lines.push(`}`);
         lines.push(``);
+
+        /* end of exported JS code */
 
         const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
         const url = URL.createObjectURL(blob);
