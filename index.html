@@ -4135,8 +4135,8 @@ https://space.bilibili.com/104383166
 
           // read game data
           if (exportWithRouteData) {
-            if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Read game data | 讀取游戲資料`);
-            if (currentLang === 'zhs') lines.push(`// 读取游戏数据 | Read game data`);
+            if (currentLang === 'en' || currentLang === 'zht') lines.push(`    // Read game data | 讀取游戲資料`);
+            if (currentLang === 'zhs') lines.push(`    // 读取游戏数据 | Read game data`);
 
             lines.push(`    let distancePassed = 0;`);
             lines.push(`    try {`);
@@ -4439,7 +4439,7 @@ https://space.bilibili.com/104383166
 
               lines.push(`    g.setStroke(BasicStroke(4));`);
               lines.push(`    g.setColor(Color.decode("#000000"));`);
-              lines.push(`    g.drawOval(185 + a, 185, 30, 30);`);
+              lines.push(`    g.drawOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 15}, 30, 30);`);
 
               lines.push(`    let next = "", nextZh = "", nextEn = "";`);
               lines.push(`    try {`);
@@ -4459,9 +4459,9 @@ https://space.bilibili.com/104383166
               lines.push(`    g.setColor(Color.decode("#564c61"));`);
               lines.push(`    g.setFont(SANS.deriveFont(0, 30));`);
               lines.push(`    let nextZhY = 190 + 80;`);
-              lines.push(`    AlignText(g, nextZh, 185 + a + 15, nextZhY, stnTextLimit, "center");`);
+              lines.push(`    AlignText(g, nextZh, ${(screenW - screenW * 0.8) / 2} + a, nextZhY, stnTextLimit, "center");`);
               lines.push(`    g.setFont(SANS.deriveFont(0, 20));`);
-              lines.push(`    AlignText(g, nextEn, 185 + a + 15, nextZhY + 40, stnTextLimit, "center");`);
+              lines.push(`    AlignText(g, nextEn, ${(screenW - screenW * 0.8) / 2} + a, nextZhY + 40, stnTextLimit, "center");`);
               lines.push(`  }`);
 
               // door opening text
@@ -4486,9 +4486,9 @@ https://space.bilibili.com/104383166
               lines.push(`      nextStopIndex = 0;`);
 
               lines.push(`    g.setColor(Color.decode(isInDepot ? "#404040" : a < stnGap * nextStopIndex ? "#e00000" : "#00e0a0"));`);
-              lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (185 + a + 2) : 185 + a + 2, 185 + 2, 26, 26);`);
+              lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (${(screenW - screenW * 0.8) / 2 - 15 + 2} + a) : ${(screenW - screenW * 0.8) / 2 - 15 + 2} + a, ${screenH * 0.5 - 15 + 2}, 26, 26);`);
               lines.push(`    g.setColor(Color.decode((onOffNow == "on" || hasArrived) ? "#f0a000" : "#404040"));`);
-              lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (185 + stnGap * nextStopIndex + 2) : 185 + stnGap * nextStopIndex + 2, 185 + 2, 26, 26);`);
+              lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (${(screenW - screenW * 0.8) / 2 - 15 + 2} + stnGap * nextStopIndex) : ${(screenW - screenW * 0.8) / 2 - 15 + 2} + stnGap * nextStopIndex, ${screenH * 0.5 - 15 + 2}, 26, 26);`);
               lines.push(`  }`);
 
               /*
