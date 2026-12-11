@@ -1971,7 +1971,7 @@ https://space.bilibili.com/104383166
       /* ---------- helpers ---------- */
       const getShape = id => shapes.find(s => s.id === id);
 
-      const DYNAMIC_TEXT = '';
+      const DYNAMIC_TEXT = 'default';
 
       const DYNAMIC_TEXT_VALUES = new Set([
         DYNAMIC_TEXT,
@@ -1987,7 +1987,11 @@ https://space.bilibili.com/104383166
         'next2En',
         'routeNameZh',
         'routeNameEn',
-        'speed'
+        'transNext',
+        'time',
+        'speed',
+        'weatherZh',
+        'weatherEn'
       ]);
 
       const isDynamicText = s => {
@@ -2737,7 +2741,11 @@ https://space.bilibili.com/104383166
               { value: 'next2En', label: '10英文站名（行車時：無顯示；到站停車時：下一站）' },
               { value: 'routeNameZh', label: '11路綫中文名' },
               { value: 'routeNameEn', label: '12路綫英文名' },
-              { value: 'speed', label: '13速度（km/h）' }
+              { value: 'transNext', label: '13下一站轉乘路綫' },
+              { value: 'time', label: '14游戲內時間（24小時制）' },
+              { value: 'speed', label: '15速度（km/h）' },
+              { value: 'weatherZh', label: '16提示（“晴”或“雨”）' },
+              { value: 'weatherEn', label: '17提示（"SUNNY"或"RAIN"）' }
             ];
           }
           else if (currentLang === 'zhs') {
@@ -2754,24 +2762,32 @@ https://space.bilibili.com/104383166
               { value: 'next2En', label: '10英文站名（行驶中：不显示；到站停车时：下一站）' },
               { value: 'routeNameZh', label: '11路线中文名' },
               { value: 'routeNameEn', label: '12路线英文名' },
-              { value: 'speed', label: '13速度（km/h）' }
+              { value: 'transNext', label: '13下一站换乘路线' },
+              { value: 'time', label: '14游戏内时间（24小时制）' },
+              { value: 'speed', label: '15速度（km/h）' },
+              { value: 'weatherZh', label: '16提示（“晴”或“雨”）' },
+              { value: 'weatherEn', label: '17提示（"SUNNY"或"RAIN"）' }
             ];
           }
           else {
             opts = [
-              { value: 'nextTxEn', label: '1 Message ("Next is" when en-route, "Now at" when arrived)' },
-              { value: 'nextTxZh', label: '2 Message ("下一站" when en-route, "已到達" when arrived)' },
+              { value: 'nextTxEn', label: '1 Text ("Next is" when en-route, "Now at" when arrived)' },
+              { value: 'nextTxZh', label: '2 Text ("下一站" when en-route, "已到達" when arrived)' },
               { value: 'nextEn', label: '3 Station name in English (next when en-route, current when arrived)' },
               { value: 'nextZh', label: '4 Station name in CJK (next when en-route, current when arrived)' },
               { value: 'destEn', label: '5 Terminus in English' },
               { value: 'destZh', label: '6 Terminus in CJK' },
-              { value: 'next2TxEn', label: '7 Message (nothing when en-route, "Next is" when arrived)' },
-              { value: 'next2TxZh', label: '8 Message (nothing when en-route, "下一站" when arrived)' },
+              { value: 'next2TxEn', label: '7 Text (nothing when en-route, "Next is" when arrived)' },
+              { value: 'next2TxZh', label: '8 Text (nothing when en-route, "下一站" when arrived)' },
               { value: 'next2En', label: '9 Station name in English (nothing when en-route, next when arrived)' },
               { value: 'next2Zh', label: '10 Station name in CJK (nothing when en-route, next when arrived)' },
               { value: 'routeNameEn', label: '11 Route name in English' },
               { value: 'routeNameZh', label: '12 Route name in CJK' },
-              { value: 'speed', label: '13 Speed (km/h)' }
+              { value: 'transNext', label: '13 Transfer routes at next' },
+              { value: 'time', label: '14 In-game time (24h format)' },
+              { value: 'speed', label: '15 Speed (km/h)' },
+              { value: 'weatherZh', label: '16 Text ("晴" or "雨")' },
+              { value: 'weatherEn', label: '17 Text ("SUNNY" or "RAIN")' }
             ];
           }
 
@@ -3996,6 +4012,33 @@ https://space.bilibili.com/104383166
 
             lines.push(`let routePlats = [], prevRoutePlats = [];`);
             lines.push(`let hasPrevRoutePlats = false, reverseMap = false;`);
+
+            let unknownVar = currentLang === "zhs" ? "未知的可变文字 | Unknown variable text" : "Unknown variable text | 未知的可變文字",
+              depotZh = currentLang === "zhs" ? "車廠" : "車廠";
+
+            lines.push(`let dynamicText = {`);
+            lines.push(`    default: "${unknownVar}",`);
+
+            lines.push(`    nextTxZh: "",`);
+            lines.push(`    nextTxEn: "",`);
+            lines.push(`    nextZh: "${depotZh}",`);
+            lines.push(`    nextEn: "Depot",`);
+            lines.push(`    destZh: "${depotZh}",`);
+            lines.push(`    destEn: "Depot",`);
+            lines.push(`    next2TxZh: "",`);
+            lines.push(`    next2TxEn: "",`);
+            lines.push(`    next2Zh: "${depotZh}",`);
+            lines.push(`    next2En: "Depot",`);
+
+            lines.push(`    routeNameZh: "路綫",`);
+            lines.push(`    routeNameEn: "Route",`);
+            lines.push(`    transNext: [],`);
+
+            lines.push(`    time: "--:--",`);
+            lines.push(`    speed: 0,`);
+            lines.push(`    weatherZh: "",`);
+            lines.push(`    weatherEn: ""`);
+            lines.push(`};`);
           }
           else {
             lines.push(`let CANT_CALC_SCREEN = false;`);
@@ -4099,7 +4142,6 @@ https://space.bilibili.com/104383166
           lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error D1: Can't get train type. Default screen position will be used", false);`);
           lines.push(`  if (CANT_CALC_SCREEN)`);
           lines.push(`    if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error D2: Can't calculate screen size or position. Please check 1. All screen configurations are correct; 2. You're not using modified MTR mod", false);`);
-
 
           lines.push(`  state.refreshRate = new RateLimit(0.05);`);
           lines.push(`  state.onOffCycle = new CycleTracker(["off", 0.5, "on", 0.5]);`);
@@ -4244,8 +4286,94 @@ https://space.bilibili.com/104383166
             lines.push(`      }`);
             lines.push(`    }`);
 
-            lines.push(`    DrawScreen(gRML, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, "left");`);
-            lines.push(`    DrawScreen(gRMR, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, "right");`);
+            // change dynamicText
+            lines.push(`    let next = "", next2 = "", dest = "", routeName = "";`);
+            lines.push(`    try {`);
+            lines.push(`      next = routePlats[nextStopIndex].station.name;`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error: Can't get next name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+            lines.push(`    }`);
+            lines.push(`    try {`);
+            lines.push(`      next2 = routePlats[nextStopIndex+1].station.name;`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error: Can't get next2 name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+            lines.push(`    }`);
+            lines.push(`    try {`);
+            lines.push(`      dest = routePlats[routePlats.size() - 1].station.name;`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error: Can't get terminus name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+            lines.push(`    }`);
+            lines.push(`    try {`);
+            lines.push(`      routeName = routePlats[nextStopIndex].route.name;`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error: Can't get route name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+            lines.push(`    }`);
+
+            lines.push(`    try {`);
+            lines.push(`      dynamicText.nextZh = TextUtil.getCjkParts(next);`);
+            lines.push(`      dynamicText.nextEn = TextUtil.getNonCjkParts(next);`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean next names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+            lines.push(`    }`);
+            lines.push(`    try {`);
+            lines.push(`      dynamicText.next2Zh = TextUtil.getCjkParts(next2);`);
+            lines.push(`      dynamicText.next2En = TextUtil.getNonCjkParts(next2);`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean next2 names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+            lines.push(`    }`);
+            lines.push(`    try {`);
+            lines.push(`      dynamicText.destZh = TextUtil.getCjkParts(dest);`);
+            lines.push(`      dynamicText.destEn = TextUtil.getNonCjkParts(dest);`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean terminus names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+            lines.push(`    }`);
+            lines.push(`    try {`);
+            lines.push(`      dynamicText.routeNameZh = TextUtil.getCjkParts(routeName);`);
+            lines.push(`      dynamicText.routeNameEn = TextUtil.getNonCjkParts(routeName);`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean route names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+            lines.push(`    }`);
+
+            lines.push(`    let timeMC = MinecraftClient.worldDayTime();`);
+            lines.push(`    let timeH = timeMC / 1000;`);
+            lines.push(`    let timeM = timeH % 1;`);
+            lines.push(`    timeM = Math.trunc((timeM * 1000) / (50 / 3));`);
+            lines.push(`    if (timeH >= 0 && timeH < 18)`);
+            lines.push(`      timeH += 6;`);
+            lines.push(`    else if (timeH >= 18 && timeH < 24)`);
+            lines.push(`      timeH -= 18;`);
+            lines.push(`    else`);
+            lines.push(`      timeH = 0;`);
+            lines.push(`    timeH = Math.trunc(timeH);`);
+            lines.push(`    dynamicText.time = (timeH == 0 ? 12 : timeH < 13 ? timeH : timeH - 12) + ":" + (timeM < 10 ? "0" : "") + timeM + (timeH < 12 ? " am" : " pm");`);
+
+            lines.push(`    dynamicText.speed = Math.round(train.speed() * 72);`);
+            lines.push(`    dynamicText.weatherZh = MinecraftClient.worldIsRaining() ? "雨" : "晴";`);
+            lines.push(`    dynamicText.weatherEn = MinecraftClient.worldIsRaining() ? "RAIN" : "SUNNY";`);
+
+            lines.push(`    if (hasArrived) {`);
+            lines.push(`      dynamicText.nextTxZh = "已到達";`);
+            lines.push(`      dynamicText.nextTxEn = "Now at";`);
+            lines.push(`      dynamicText.next2TxZh = "下一站";`);
+            lines.push(`      dynamicText.next2TxEn = "Next is";`);
+            lines.push(`    }`);
+            lines.push(`    else {`);
+            lines.push(`      dynamicText.nextTxZh = "下一站";`);
+            lines.push(`      dynamicText.nextTxEn = "Next is";`);
+            lines.push(`      dynamicText.next2TxZh = "";`);
+            lines.push(`      dynamicText.next2TxEn = "";`);
+            lines.push(`    }`);
+
+            lines.push(`    DrawScreen(gRML, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, "left", dynamicText);`);
+            lines.push(`    DrawScreen(gRMR, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, "right", dynamicText);`);
           }
 
           else {
@@ -4295,7 +4423,7 @@ https://space.bilibili.com/104383166
         if (currentLang === 'zhs') lines.push(`// 绘制显示屏内容 | Draw screen content`);
 
         if (exportWithRouteData) {
-          lines.push(`function DrawScreen(g, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, side) {`);
+          lines.push(`function DrawScreen(g, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, side, dynamicText) {`);
 
           lines.push(`  let onOffNow = "off";`);
           lines.push(`  try {`);
@@ -4317,6 +4445,16 @@ https://space.bilibili.com/104383166
           lines.push(`    routeName = plats[1].route.name;`);
           lines.push(`    routeColor = Color(plats[1].route.color);`);
           lines.push(`  }`);
+
+          lines.push(`  if (IS_MTR4)`);
+          lines.push(`    try {`);
+          lines.push(`      dynamicText.transNext = plats[nextStopIndex].routeInterchanges;`);
+          lines.push(`    }`);
+          lines.push(`    catch {`);
+          lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error: Can't get transfer list", false);`);
+          lines.push(`    }`);
+          lines.push(`    else`);
+          lines.push(`      dynamicText.transNext = getMTR3TransferList(plats, nextStopIndex, routeName, routeColor);`);
         }
         else if (exportWithBase)
           lines.push(`function DrawScreen(g, state) {`);
@@ -4411,7 +4549,7 @@ https://space.bilibili.com/104383166
               else
                 lines.push(`  g.setColor(Color.decode("${s.color === 'dynamic' ? '#0faa9b' : s.color}"));`);
               if (DYNAMIC_TEXT_VALUES.has(s.text) && exportWithRouteData)
-                lines.push(`  AlignText(g, ${s.text}, ${roundX}, ${roundY}, ${screenW}, "${s.align}");`);
+                lines.push(`  AlignText(g, dynamicText.${s.text}, ${roundX}, ${roundY}, ${screenW}, "${s.align}");`);
               else
                 lines.push(`  AlignText(g, "${s.text}", ${roundX}, ${roundY}, ${screenW}, "${s.align}");`);
             }
@@ -4538,7 +4676,47 @@ https://space.bilibili.com/104383166
         if (currentLang === 'zhs') lines.push(`// 实用函数 | Useful functions`);
         lines.push(``);
 
-        // A function that aligns text to left / center / right, and squeezes it to a certain width
+        // getMTR3TransferList
+        if (exportWithRouteData) {
+          if (currentLang === 'zhs') lines.push(`// 该函数用于获取换乘信息（只有MTR 3需要这个）`);
+          lines.push(`// A function that reads transfer info. Used in MTR 3 only`);
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// 此函數會讀取轉乘資訊（只適用於MTR 3）`);
+          lines.push(`function getMTR3TransferList(plats, nextStopIndex, routeName, routeColor) {`);
+          lines.push(`    let routesInStn;`);
+          lines.push(`    let transferList = [];`);
+          lines.push(`    try {`);
+          lines.push(`        for (let stnAndRoutes of MTRClientData.DATA_CACHE.stationIdToRoutes.entrySet())`);
+          lines.push(`            if (stnAndRoutes.getKey() == plats.get(nextStopIndex).station.id)`);
+          lines.push(`                routesInStn = stnAndRoutes.getValue();`);
+          lines.push(`    }`);
+          lines.push(`    catch {`);
+          lines.push(`        if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error M1: Can't get transfer list from game cache", false);`);
+          lines.push(`    }`);
+          lines.push(`    function toRGB24(color) {`);
+          lines.push(`        if (color == undefined)`);
+          lines.push(`            return;`);
+          lines.push(`        if (typeof color === "number")`);
+          lines.push(`            return (color & 0xFFFFFF);`);
+          lines.push(`        if (typeof color.getRGB === "function")`);
+          lines.push(`            return (color.getRGB() & 0xFFFFFF);`);
+          lines.push(`        return;`);
+          lines.push(`    }`);
+          lines.push(`    function sameColor(color1, color2) {`);
+          lines.push(`        return (toRGB24(color1) === toRGB24(color2));`);
+          lines.push(`    }`);
+          lines.push(`    if (routesInStn != undefined) {`);
+          lines.push(`        for (let routeInStn of routesInStn.values())`);
+          lines.push(`            if (routeInStn.name !== TextUtil.getNonExtraParts(routeName) && !sameColor(routeInStn.color, routeColor))`);
+          lines.push(`                transferList.push({`);
+          lines.push(`                    name: routeInStn.name,`);
+          lines.push(`                    color: new Color(routeInStn.color)`);
+          lines.push(`                });`);
+          lines.push(`    }`);
+          lines.push(`    return transferList;`);
+          lines.push(`}`);
+        }
+
+        // AlignText
         if (currentLang === 'zhs') lines.push(`// 该函数用于调整文字对齐方式（左/中/右），并将文字压缩到规定的宽度以内`);
         lines.push(`// A function that aligns text to left / center / right, and squeezes it to a certain width`);
         if (currentLang === 'en' || currentLang === 'zht') lines.push(`// 此函數會將文字對齊於左/中/右，並壓縮至指定的闊度以內`);
