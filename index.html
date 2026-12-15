@@ -4532,165 +4532,163 @@ https://space.bilibili.com/104383166
             hasOutlineColor = (s.outlineColor && s.outlineColor !== 'transparent'),
             isOutlineColorDynamic = ((s.outlineColor === 'dynamic') && exportWithRouteData);
 
-          if ((s.type === 'rect' || s.type === 'oval') && s.group !== 'routeMap') {
-            if (hasColor) {
-              if (isColorDynamic)
-                lines.push(`  g.setColor(Color(routeColor));`);
-              else
-                lines.push(`  g.setColor(Color.decode("${s.color === 'dynamic' ? '#0faa9b' : s.color}"));`);
-              lines.push(`  g.fill${s.type === 'rect' ? 'Rect' : 'Oval'}(${roundX}, ${roundY}, ${roundW}, ${roundH});`);
+          if (s.type === 'rect' || s.type === 'oval')
+            if (s.group !== 'routeMap' || (s.group === 'routeMap' && !exportWithRouteData)) {
+              if (hasColor) {
+                if (isColorDynamic)
+                  lines.push(`  g.setColor(Color(routeColor));`);
+                else
+                  lines.push(`  g.setColor(Color.decode("${s.color === 'dynamic' ? '#0faa9b' : s.color}"));`);
+                lines.push(`  g.fill${s.type === 'rect' ? 'Rect' : 'Oval'}(${roundX}, ${roundY}, ${roundW}, ${roundH});`);
+              }
+              if (hasOutlineColor) {
+                lines.push(`  g.setStroke(BasicStroke(${s.strokeWidth}));`);
+
+                if (isOutlineColorDynamic)
+                  lines.push(`  g.setColor(Color(routeColor));`);
+                else
+                  lines.push(`  g.setColor(Color.decode("${s.outlineColor === 'dynamic' ? '#0faa9b' : s.outlineColor}"));`);
+                lines.push(`  g.draw${s.type === 'rect' ? 'Rect' : 'Oval'}(${roundX}, ${roundY}, ${roundW}, ${roundH});`);
+              }
             }
-            if (hasOutlineColor) {
-              lines.push(`  g.setStroke(BasicStroke(${s.strokeWidth}));`);
 
-              if (isOutlineColorDynamic)
-                lines.push(`  g.setColor(Color(routeColor));`);
-              else
-                lines.push(`  g.setColor(Color.decode("${s.outlineColor === 'dynamic' ? '#0faa9b' : s.outlineColor}"));`);
-              lines.push(`  g.draw${s.type === 'rect' ? 'Rect' : 'Oval'}(${roundX}, ${roundY}, ${roundW}, ${roundH});`);
+          if (s.type === 'image')
+            if (s.group !== 'routeMap' || (s.group === 'routeMap' && !exportWithRouteData)) {
+              lines.push(`  g.drawImage(img[${imgId}], ${roundX}, ${roundY}, ${roundW}, ${roundH}, null);`);
+              imgId++;
             }
-          }
 
-          if (s.type === 'image' && s.group !== 'routeMap') {
-            lines.push(`  g.drawImage(img[${imgId}], ${roundX}, ${roundY}, ${roundW}, ${roundH}, null);`);
-            imgId++;
-          }
-
-          if (s.type === 'text' && s.group !== 'routeMap') {
-            if (hasColor) {
-              lines.push(`  g.setFont(${s.font === 'sans' ? 'SANS' : 'SERIF'}.deriveFont(0, ${s.fontSize}));`);
-              if (isColorDynamic)
-                lines.push(`  g.setColor(Color(routeColor));`);
-              else
-                lines.push(`  g.setColor(Color.decode("${s.color === 'dynamic' ? '#0faa9b' : s.color}"));`);
-              if (DYNAMIC_TEXT_VALUES.has(s.text) && exportWithRouteData) {
-                if (s.text === 'transNext') {
-                  lines.push(`  for (let j = 0, x = ${roundX}; j < dynamicText.transNext.length; j++) {`);
-                  lines.push(`    g.setColor(Color(dynamicText.transNext[j].color));`);
-                  lines.push(`    let wRouteName = g.getFontMetrics().stringWidth(dynamicText.transNext[j].name);`);
-                  lines.push(`    g.fillRect(x, ${roundY} - ${s.fontSize}, wRouteName, ${s.fontSize} * 1.3);`);
-                  lines.push(`    g.setColor(Color(240 / 255, 240 / 255, 240 / 255, 1));`);
-                  lines.push(`    g.drawString(dynamicText.transNext[j].name, x, ${roundY});`);
-                  lines.push(`    x += wRouteName + 20;`);
-                  lines.push(`  }`);
+          if (s.type === 'text')
+            if (s.group !== 'routeMap' || (s.group === 'routeMap' && !exportWithRouteData)) {
+              if (hasColor) {
+                lines.push(`  g.setFont(${s.font === 'sans' ? 'SANS' : 'SERIF'}.deriveFont(0, ${s.fontSize}));`);
+                if (isColorDynamic)
+                  lines.push(`  g.setColor(Color(routeColor));`);
+                else
+                  lines.push(`  g.setColor(Color.decode("${s.color === 'dynamic' ? '#0faa9b' : s.color}"));`);
+                if (DYNAMIC_TEXT_VALUES.has(s.text) && exportWithRouteData) {
+                  if (s.text === 'transNext') {
+                    lines.push(`  for (let j = 0, x = ${roundX}; j < dynamicText.transNext.length; j++) {`);
+                    lines.push(`    g.setColor(Color(dynamicText.transNext[j].color));`);
+                    lines.push(`    let wRouteName = g.getFontMetrics().stringWidth(dynamicText.transNext[j].name);`);
+                    lines.push(`    g.fillRect(x, ${roundY} - ${s.fontSize}, wRouteName, ${s.fontSize} * 1.3);`);
+                    lines.push(`    g.setColor(Color(240 / 255, 240 / 255, 240 / 255, 1));`);
+                    lines.push(`    g.drawString(dynamicText.transNext[j].name, x, ${roundY});`);
+                    lines.push(`    x += wRouteName + 20;`);
+                    lines.push(`  }`);
+                  }
+                  else
+                    lines.push(`  AlignText(g, dynamicText.${s.text}, ${roundX}, ${roundY}, ${screenW}, "${s.align}");`);
                 }
                 else
-                  lines.push(`  AlignText(g, dynamicText.${s.text}, ${roundX}, ${roundY}, ${screenW}, "${s.align}");`);
+                  lines.push(`  AlignText(g, "${s.text}", ${roundX}, ${roundY}, ${screenW}, "${s.align}");`);
               }
-              else
-                lines.push(`  AlignText(g, "${s.text}", ${roundX}, ${roundY}, ${screenW}, "${s.align}");`);
             }
-          }
 
-          if (s.group === 'routeMap' && !routeMapDrawn) {
-            if (exportWithRouteData)
-              lines.push(`  g.setColor(Color(routeColor));`);
-            else
-              lines.push(`  g.setColor(Color.decode("#0faa9b"));`);
+          if (exportWithRouteData && s.group === 'routeMap' && !routeMapDrawn) {
+            lines.push(`  g.setColor(Color(routeColor));`);
             lines.push(`  g.fillRect(${(screenW - screenW * 0.8) / 2}, ${screenH * 0.5 - 10}, ${screenW * 0.8}, 20);`);
 
-            if (exportWithRouteData) {
-              lines.push(`  let stnGap = 0, stnTextLimit = ${screenW};`);
-              lines.push(`  stnGap = ${screenW * 0.8} / (plats.length - 1);`);
-              lines.push(`  stnTextLimit = Math.min(0.95 * stnGap, 300);`);
+            lines.push(`  let stnGap = 0, stnTextLimit = ${screenW};`);
+            lines.push(`  stnGap = ${screenW * 0.8} / (plats.length - 1);`);
+            lines.push(`  stnTextLimit = Math.min(0.95 * stnGap, 300);`);
 
-              lines.push(`  for (let i = 0, a = 0; i < plats.length; i++, a += stnGap) {`);
+            lines.push(`  for (let i = 0, a = 0; i < plats.length; i++, a += stnGap) {`);
 
-              lines.push(`    if (a >= ${(screenW - screenW * 0.8) / 2} + ${screenW * 0.8})`);
-              lines.push(`      break;`);
+            lines.push(`    if (a >= ${(screenW - screenW * 0.8) / 2} + ${screenW * 0.8})`);
+            lines.push(`      break;`);
 
-              lines.push(`    if (plats[i] == undefined || plats[i].station == undefined)`);
-              lines.push(`      continue;`);
+            lines.push(`    if (plats[i] == undefined || plats[i].station == undefined)`);
+            lines.push(`      continue;`);
 
-              lines.push(`    g.setStroke(BasicStroke(4));`);
-              lines.push(`    g.setColor(Color.decode("#000000"));`);
-              lines.push(`    g.drawOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 15}, 30, 30);`);
+            lines.push(`    g.setStroke(BasicStroke(4));`);
+            lines.push(`    g.setColor(Color.decode("#000000"));`);
+            lines.push(`    g.drawOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 15}, 30, 30);`);
 
-              lines.push(`    let next = "", nextZh = "", nextEn = "";`);
-              lines.push(`    try {`);
-              lines.push(`      next = plats[i].station.name;`);
-              lines.push(`    }`);
-              lines.push(`    catch {`);
-              lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L2: Can't get station name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
-              lines.push(`    }`);
-              lines.push(`    try {`);
-              lines.push(`      nextZh = TextUtil.getCjkParts(next);`);
-              lines.push(`      nextEn = TextUtil.getNonCjkParts(next);`);
-              lines.push(`    }`);
-              lines.push(`    catch {`);
-              lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean station names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
-              lines.push(`    }`);
+            lines.push(`    let next = "", nextZh = "", nextEn = "";`);
+            lines.push(`    try {`);
+            lines.push(`      next = plats[i].station.name;`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L2: Can't get station name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+            lines.push(`    }`);
+            lines.push(`    try {`);
+            lines.push(`      nextZh = TextUtil.getCjkParts(next);`);
+            lines.push(`      nextEn = TextUtil.getNonCjkParts(next);`);
+            lines.push(`    }`);
+            lines.push(`    catch {`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean station names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+            lines.push(`    }`);
 
-              lines.push(`    g.setColor(Color.decode("#564c61"));`);
-              lines.push(`    g.setFont(SANS.deriveFont(0, 30));`);
-              lines.push(`    let nextZhY = 190 + 80;`);
-              lines.push(`    AlignText(g, nextZh, ${(screenW - screenW * 0.8) / 2} + a, nextZhY, stnTextLimit, "center");`);
-              lines.push(`    g.setFont(SANS.deriveFont(0, 20));`);
-              lines.push(`    AlignText(g, nextEn, ${(screenW - screenW * 0.8) / 2} + a, nextZhY + 40, stnTextLimit, "center");`);
-              lines.push(`  }`);
+            lines.push(`    g.setColor(Color.decode("#564c61"));`);
+            lines.push(`    g.setFont(SANS.deriveFont(0, 30));`);
+            lines.push(`    let nextZhY = 190 + 80;`);
+            lines.push(`    AlignText(g, nextZh, ${(screenW - screenW * 0.8) / 2} + a, nextZhY, stnTextLimit, "center");`);
+            lines.push(`    g.setFont(SANS.deriveFont(0, 20));`);
+            lines.push(`    AlignText(g, nextEn, ${(screenW - screenW * 0.8) / 2} + a, nextZhY + 40, stnTextLimit, "center");`);
+            lines.push(`  }`);
 
-              // door opening text
-              /*
-              lines.push(`  g.setStroke(BasicStroke(4));`);
-              lines.push(`  g.setColor(Color.decode("#000000"));`);
-              lines.push(`  g.drawOval(20, 20, 30, 30);`);
-              lines.push(`  g.setColor(Color.decode("#564c61"));`);
-              lines.push(`  g.setFont(SANS.deriveFont(0, 24));`);
-              lines.push(`  g.drawString("請在這邊落車", 59, 47);`);
-              lines.push(`  g.setFont(SANS.deriveFont(0, 16));`);
-              lines.push(`  g.drawString("Please exit this side", 208, 47);`);
-              */
+            // door opening text
+            /*
+            lines.push(`  g.setStroke(BasicStroke(4));`);
+            lines.push(`  g.setColor(Color.decode("#000000"));`);
+            lines.push(`  g.drawOval(20, 20, 30, 30);`);
+            lines.push(`  g.setColor(Color.decode("#564c61"));`);
+            lines.push(`  g.setFont(SANS.deriveFont(0, 24));`);
+            lines.push(`  g.drawString("請在這邊落車", 59, 47);`);
+            lines.push(`  g.setFont(SANS.deriveFont(0, 16));`);
+            lines.push(`  g.drawString("Please exit this side", 208, 47);`);
+            */
 
-              lines.push(`  g.setColor(Color(0, 0, 0, 1 - BRIGHTNESS / 100));`);
-              lines.push(`  g.fillRect(0, 0, ${screenW}, ${screenH});`);
+            lines.push(`  g.setColor(Color(0, 0, 0, 1 - BRIGHTNESS / 100));`);
+            lines.push(`  g.fillRect(0, 0, ${screenW}, ${screenH});`);
 
-              lines.push(`  for (let i = 0, a = 0; i < plats.length; i++, a += stnGap) {`);
-              lines.push(`    if (nextStopIndex === routePlats.size())`);
-              lines.push(`      nextStopIndex--;`);
-              lines.push(`    if (plats === nextRoutePlats)`);
-              lines.push(`      nextStopIndex = 0;`);
+            lines.push(`  for (let i = 0, a = 0; i < plats.length; i++, a += stnGap) {`);
+            lines.push(`    if (nextStopIndex === routePlats.size())`);
+            lines.push(`      nextStopIndex--;`);
+            lines.push(`    if (plats === nextRoutePlats)`);
+            lines.push(`      nextStopIndex = 0;`);
 
-              lines.push(`    g.setColor(Color.decode(isInDepot ? "#404040" : a < stnGap * nextStopIndex ? "#e00000" : "#00e0a0"));`);
-              lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (${(screenW - screenW * 0.8) / 2 - 15 + 2} + a) : ${(screenW - screenW * 0.8) / 2 - 15 + 2} + a, ${screenH * 0.5 - 15 + 2}, 26, 26);`);
-              lines.push(`    g.setColor(Color.decode((onOffNow == "on" || hasArrived) ? "#f0a000" : "#404040"));`);
-              lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (${(screenW - screenW * 0.8) / 2 - 15 + 2} + stnGap * nextStopIndex) : ${(screenW - screenW * 0.8) / 2 - 15 + 2} + stnGap * nextStopIndex, ${screenH * 0.5 - 15 + 2}, 26, 26);`);
-              lines.push(`  }`);
+            lines.push(`    g.setColor(Color.decode(isInDepot ? "#404040" : a < stnGap * nextStopIndex ? "#e00000" : "#00e0a0"));`);
+            lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (${(screenW - screenW * 0.8) / 2 - 15 + 2} + a) : ${(screenW - screenW * 0.8) / 2 - 15 + 2} + a, ${screenH * 0.5 - 15 + 2}, 26, 26);`);
+            lines.push(`    g.setColor(Color.decode((onOffNow == "on" || hasArrived) ? "#f0a000" : "#404040"));`);
+            lines.push(`    g.fillOval(reverseMap ? ${screenW} - 26 - (${(screenW - screenW * 0.8) / 2 - 15 + 2} + stnGap * nextStopIndex) : ${(screenW - screenW * 0.8) / 2 - 15 + 2} + stnGap * nextStopIndex, ${screenH * 0.5 - 15 + 2}, 26, 26);`);
+            lines.push(`  }`);
 
-              /*
-              lines.push(`  g.fillOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
-              lines.push(`  g.fillOval(${(screenW - screenW * 0.8) / 2 - 15} + stnGap * nextStopIndex, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
-          
-              lines.push(`  let routeMapStnStroke = new BasicStroke(5);`);
-              lines.push(`  g.setStroke(routeMapStnStroke);`);
-              lines.push(`  g.setColor(Color.decode("${routeMapStnOutline}"));`);
-              lines.push(`  g.drawOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
-              lines.push(``);
-          
-              lines.push(`  g.setColor(Color.decode("${routeMapTextFill}"));`);
-              lines.push(`  g.setFont(SANS.deriveFont(0, 30));`);
-              lines.push(`  let nextZhY = 0;`);
-              lines.push(`  nextZhY = ${screenH * 0.5 - 10} + 80;`);
-              lines.push(`  AlignText(g, nextZh, ${(screenW - screenW * 0.8) / 2 - 15} + a + 15, nextZhY, stnTextLimit, "center");`);
-              lines.push(`  g.setFont(SANS.deriveFont(0, 20));`);
-              lines.push(`  AlignText(g, nextEn, ${(screenW - screenW * 0.8) / 2 - 15} + a + 15, nextZhY + 40, stnTextLimit, "center");`);
-              */
+            /*
+            lines.push(`  g.fillOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
+            lines.push(`  g.fillOval(${(screenW - screenW * 0.8) / 2 - 15} + stnGap * nextStopIndex, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
+        
+            lines.push(`  let routeMapStnStroke = new BasicStroke(5);`);
+            lines.push(`  g.setStroke(routeMapStnStroke);`);
+            lines.push(`  g.setColor(Color.decode("${routeMapStnOutline}"));`);
+            lines.push(`  g.drawOval(${(screenW - screenW * 0.8) / 2 - 15} + a, ${screenH * 0.5 - 10 - (30 - 20) / 2}, 30, 30);`);
+            lines.push(``);
+        
+            lines.push(`  g.setColor(Color.decode("${routeMapTextFill}"));`);
+            lines.push(`  g.setFont(SANS.deriveFont(0, 30));`);
+            lines.push(`  let nextZhY = 0;`);
+            lines.push(`  nextZhY = ${screenH * 0.5 - 10} + 80;`);
+            lines.push(`  AlignText(g, nextZh, ${(screenW - screenW * 0.8) / 2 - 15} + a + 15, nextZhY, stnTextLimit, "center");`);
+            lines.push(`  g.setFont(SANS.deriveFont(0, 20));`);
+            lines.push(`  AlignText(g, nextEn, ${(screenW - screenW * 0.8) / 2 - 15} + a + 15, nextZhY + 40, stnTextLimit, "center");`);
+            */
 
-              // door opening light
-              /*
-              lines.push(`  g.setColor(Color.decode("#404040"));`);
-              lines.push(`  if (door === "both")`);
-              lines.push(`    g.setColor(Color.decode("#f0a000"));`);
-              lines.push(`  else if (door === "left") {`);
-              lines.push(`    if (side === "left")`);
-              lines.push(`      g.setColor(Color.decode("#f0a000"));`);
-              lines.push(`  }`);
-              lines.push(`  else if (door === "right") {`);
-              lines.push(`    if (side === "right")`);
-              lines.push(`      g.setColor(Color.decode("#f0a000"));`);
-              lines.push(`  }`);
-              lines.push(`  g.fillOval(22, 22, 26, 26);`);
-              */
-            }
+            // door opening light
+            /*
+            lines.push(`  g.setColor(Color.decode("#404040"));`);
+            lines.push(`  if (door === "both")`);
+            lines.push(`    g.setColor(Color.decode("#f0a000"));`);
+            lines.push(`  else if (door === "left") {`);
+            lines.push(`    if (side === "left")`);
+            lines.push(`      g.setColor(Color.decode("#f0a000"));`);
+            lines.push(`  }`);
+            lines.push(`  else if (door === "right") {`);
+            lines.push(`    if (side === "right")`);
+            lines.push(`      g.setColor(Color.decode("#f0a000"));`);
+            lines.push(`  }`);
+            lines.push(`  g.fillOval(22, 22, 26, 26);`);
+            */
 
             routeMapDrawn = true;
           }
