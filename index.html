@@ -4792,7 +4792,10 @@ https://space.bilibili.com/104383166
       }
 
       function UpdateTRPToggle() {
-        useTRPLabel.textContent = useTRP ? 'Yes' : 'No';
+        if (currentLang === 'zht' || currentLang === 'zhs')
+          useTRPLabel.textContent = useTRP ? '是' : '否';
+        else
+          useTRPLabel.textContent = useTRP ? 'Yes' : 'No';
         useTRPToggle.setAttribute('aria-pressed', String(useTRP));
       }
 
@@ -4840,8 +4843,18 @@ https://space.bilibili.com/104383166
       const export2BitOrderLabel = document.getElementById('export2BitOrderLabel');
 
       function updateExport2Toggles() {
-        export2OrientationLabel.textContent = export2Horizontal ? 'Horizontal' : 'Vertical';
-        export2BitOrderLabel.textContent = export2MSB ? 'MSB' : 'LSB';
+        if (currentLang === 'zht') {
+          export2OrientationLabel.textContent = export2Horizontal ? '橫向' : '縱向';
+          export2BitOrderLabel.textContent = export2MSB ? 'MSB' : 'LSB';
+        }
+        else if (currentLang === 'zhs') {
+          export2OrientationLabel.textContent = export2Horizontal ? '横向' : '竖向';
+          export2BitOrderLabel.textContent = export2MSB ? 'MSB' : 'LSB';
+        }
+        else {
+          export2OrientationLabel.textContent = export2Horizontal ? 'Horizontal' : 'Vertical';
+          export2BitOrderLabel.textContent = export2MSB ? 'MSB' : 'LSB';
+        }
 
         export2OrientationToggle.setAttribute('aria-pressed', String(export2Horizontal));
         export2BitOrderToggle.setAttribute('aria-pressed', String(export2MSB));
