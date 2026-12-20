@@ -1,7 +1,7 @@
 <!--
-TranSifona LCD Tool v0.1.8
-仙全鐵螢幕工具v0.1.8
-仙全铁显示屏工具v0.1.8
+TranSifona LCD Tool v0.2
+仙全鐵螢幕工具v0.2
+仙全铁显示屏工具v0.2
 
 This project was created with generative AI assistance
 此工具使用生成式AI技術輔助製作
@@ -1242,7 +1242,7 @@ https://space.bilibili.com/104383166
             <span data-i18n="fixedText">Fixed content</span> <kbd>T</kbd>
           </button>
           <button class="menu-item" id="dynamicTextItem">
-            <span data-i18n="variableText">Variable content</span>
+            <span data-i18n="variableText">Dynamic content</span>
           </button>
         </div>
       </div>
@@ -1526,7 +1526,7 @@ https://space.bilibili.com/104383166
   </main>
 
   <!-- ======= BOTTOM ======= -->
-  <footer><span data-i18n="footer">Version: 0.1.8</span></footer>
+  <footer><span data-i18n="footer">Version: 0.2</span></footer>
 
   <!-- ======= EXPORT DIALOGUE ======= -->
   <div id="exportCodeModal" class="modal-overlay">
@@ -3782,7 +3782,7 @@ https://space.bilibili.com/104383166
       /* ---------- export / import ---------- */
       document.getElementById('exportBtn').addEventListener('click', () => {
         const data = JSON.stringify(
-          { app: 'TranSifona LCD Tool', version: '0.1.8', shapes, bgColor, screenW, screenH },
+          { app: 'TranSifona LCD Tool', version: '0.2', shapes, bgColor, screenW, screenH },
           (key, value) => (key === 'img' ? undefined : value),
           2
         );
@@ -3972,8 +3972,8 @@ https://space.bilibili.com/104383166
 
         // player customisation
         if (exportWithBase) {
-          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Player customisation | 玩家自訂選項`);
-          if (currentLang === 'zhs') lines.push(`// 玩家自定义选项 | Player customisation`);
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// [A] Player customisation | 玩家自訂選項`);
+          if (currentLang === 'zhs') lines.push(`// [A] 玩家自定义选项 | Player customisation`);
 
           lines.push(`const SHOW_MESSAGE = true;`);
           if (exportWithRouteData) {
@@ -3992,8 +3992,8 @@ https://space.bilibili.com/104383166
 
         // import external resources
         if (exportWithBase) {
-          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Import external resources | 載入外部資源`);
-          if (currentLang === 'zhs') lines.push(`// 导入外部资源 | Import external resources`);
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// [B] Import external resources | 載入外部資源`);
+          if (currentLang === 'zhs') lines.push(`// [B] 导入外部资源 | Import external resources`);
 
           lines.push(`importPackage(java.awt);`);
           lines.push(`importPackage(java.awt.geom);`);
@@ -4005,8 +4005,8 @@ https://space.bilibili.com/104383166
 
         // global constants and variables
         if (exportWithBase) {
-          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Global constants and variables | 全局常數及變量`);
-          if (currentLang === 'zhs') lines.push(`// 全局常数与变量 | Global constants and variables`);
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// [C] Global constants and variables | 全局常數及變量`);
+          if (currentLang === 'zhs') lines.push(`// [C] 全局常数与变量 | Global constants and variables`);
 
           if (exportWithRouteData) {
             lines.push(`let CANT_GET_MTR_VER = false, CANT_CALC_SCREEN = false;`);
@@ -4025,7 +4025,7 @@ https://space.bilibili.com/104383166
             lines.push(`let routePlats = [], prevRoutePlats = [];`);
             lines.push(`let hasPrevRoutePlats = false, reverseMap = false;`);
 
-            let unknownVar = currentLang === "zhs" ? "未知的可变文字 | Unknown variable text" : "Unknown variable text | 未知的可變文字",
+            let unknownVar = currentLang === "zhs" ? "未知的可变文字 | Unknown dynamic text" : "Unknown dynamic text | 未知的可變文字",
               depotZh = currentLang === "zhs" ? "車廠" : "車廠";
 
             lines.push(`let dynamicText = {`);
@@ -4061,8 +4061,8 @@ https://space.bilibili.com/104383166
 
         // screen configurations
         if (exportWithBase) {
-          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Screen configurations | 螢幕參數`);
-          if (currentLang === 'zhs') lines.push(`// 显示屏参数 | Screen configurations`);
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// [D] Screen configurations | 螢幕參數`);
+          if (currentLang === 'zhs') lines.push(`// [D] 显示屏参数 | Screen configurations`);
 
           lines.push(`let move = { x: 0.0, y: 0.0, z: 0.0 };`);
           if (useTRP)
@@ -4144,8 +4144,8 @@ https://space.bilibili.com/104383166
 
         // set up rendering tools
         if (exportWithBase) {
-          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Set up rendering tools | 調取渲染工具`);
-          if (currentLang === 'zhs') lines.push(`// 调用渲染工具 | Set up rendering tools`);
+          if (currentLang === 'en' || currentLang === 'zht') lines.push(`// [E] Set up rendering tools | 調取渲染工具`);
+          if (currentLang === 'zhs') lines.push(`// [E] 调用渲染工具 | Set up rendering tools`);
 
           lines.push(`function create(ctx, state, train) {`);
           lines.push(`  if (SHOW_MESSAGE) MinecraftClient.displayMessage("TranSifona: To hide error info, go to PLAYER CUSTOMISATION in main.js", false);`);
@@ -4192,8 +4192,8 @@ https://space.bilibili.com/104383166
 
           // read game data
           if (exportWithRouteData) {
-            if (currentLang === 'en' || currentLang === 'zht') lines.push(`    // Read game data | 讀取游戲資料`);
-            if (currentLang === 'zhs') lines.push(`    // 读取游戏数据 | Read game data`);
+            if (currentLang === 'en' || currentLang === 'zht') lines.push(`    // [H] Read game data | 讀取游戲資料`);
+            if (currentLang === 'zhs') lines.push(`    // [H] 读取游戏数据 | Read game data`);
 
             lines.push(`    let distancePassed = 0;`);
             lines.push(`    try {`);
@@ -4307,25 +4307,25 @@ https://space.bilibili.com/104383166
             lines.push(`      next = routePlats[nextStopIndex].station.name;`);
             lines.push(`    }`);
             lines.push(`    catch {`);
-            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error: Can't get next name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H9: Can't get next name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
             lines.push(`    }`);
             lines.push(`    try {`);
             lines.push(`      next2 = routePlats[nextStopIndex + 1].station.name;`);
             lines.push(`    }`);
             lines.push(`    catch {`);
-            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error: Can't get next2 name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H10: Can't get next2 name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
             lines.push(`    }`);
             lines.push(`    try {`);
             lines.push(`      dest = routePlats[routePlats.size() - 1].station.name;`);
             lines.push(`    }`);
             lines.push(`    catch {`);
-            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error: Can't get terminus name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H11: Can't get terminus name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
             lines.push(`    }`);
             lines.push(`    try {`);
             lines.push(`      routeName = routePlats[nextStopIndex].route.name;`);
             lines.push(`    }`);
             lines.push(`    catch {`);
-            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error: Can't get route name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H12: Can't get route name. Make sure 1. All platforms are inside station range; 2. All stations are named", false);`);
             lines.push(`    }`);
 
             lines.push(`    try {`);
@@ -4333,28 +4333,28 @@ https://space.bilibili.com/104383166
             lines.push(`      dynamicText.nextEn = TextUtil.getNonCjkParts(next);`);
             lines.push(`    }`);
             lines.push(`    catch {`);
-            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean next names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H13: Can't detect English/Chinese-Japanese-Korean next names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
             lines.push(`    }`);
             lines.push(`    try {`);
             lines.push(`      dynamicText.next2Zh = TextUtil.getCjkParts(next2);`);
             lines.push(`      dynamicText.next2En = TextUtil.getNonCjkParts(next2);`);
             lines.push(`    }`);
             lines.push(`    catch {`);
-            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean next2 names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H14: Can't detect English/Chinese-Japanese-Korean next2 names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
             lines.push(`    }`);
             lines.push(`    try {`);
             lines.push(`      dynamicText.destZh = TextUtil.getCjkParts(dest);`);
             lines.push(`      dynamicText.destEn = TextUtil.getNonCjkParts(dest);`);
             lines.push(`    }`);
             lines.push(`    catch {`);
-            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean terminus names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H15: Can't detect English/Chinese-Japanese-Korean terminus names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
             lines.push(`    }`);
             lines.push(`    try {`);
             lines.push(`      dynamicText.routeNameZh = TextUtil.getCjkParts(routeName);`);
             lines.push(`      dynamicText.routeNameEn = TextUtil.getNonCjkParts(routeName);`);
             lines.push(`    }`);
             lines.push(`    catch {`);
-            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error L3: Can't detect English/Chinese-Japanese-Korean route names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
+            lines.push(`      if (SHOW_MESSAGE) MinecraftClient.displayMessage("Error H16: Can't detect English/Chinese-Japanese-Korean route names. Please use ${`\\\"|\\\"`} to separate English and CJK parts", false);`);
             lines.push(`    }`);
 
             lines.push(`    let timeMC = MinecraftClient.worldDayTime();`);
@@ -4415,8 +4415,8 @@ https://space.bilibili.com/104383166
         }
 
         // constants for graphic styles
-        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Constants for graphic styles | 圖形風格常數`);
-        if (currentLang === 'zhs') lines.push(`// 图形样式常数 | Constants for graphic styles`);
+        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// [J] Constants for graphic styles | 圖形風格常數`);
+        if (currentLang === 'zhs') lines.push(`// [J] 图形样式常数 | Constants for graphic styles`);
 
         lines.push(`const SERIF = Resources.getSystemFont("Noto Serif"),`);
         lines.push(`  SANS = Resources.getSystemFont("Noto Sans");`);
@@ -4434,8 +4434,8 @@ https://space.bilibili.com/104383166
         imgId = 0;
 
         // draw screen content        
-        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Draw screen content | 繪製螢幕內容`);
-        if (currentLang === 'zhs') lines.push(`// 绘制显示屏内容 | Draw screen content`);
+        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// [L] Draw screen content | 繪製螢幕內容`);
+        if (currentLang === 'zhs') lines.push(`// [L] 绘制显示屏内容 | Draw screen content`);
 
         if (exportWithRouteData) {
           lines.push(`function DrawScreen(g, state, routePlats, nextStopIndex, hasArrived, shouldShowNextRoute, nextRoutePlats, isNextDepot, isInDepot, door, side, dynamicText) {`);
@@ -4697,8 +4697,8 @@ https://space.bilibili.com/104383166
         lines.push(``);
 
         // useful functions
-        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// Useful functions | 實用函數`);
-        if (currentLang === 'zhs') lines.push(`// 实用函数 | Useful functions`);
+        if (currentLang === 'en' || currentLang === 'zht') lines.push(`// [M] Useful functions | 實用函數`);
+        if (currentLang === 'zhs') lines.push(`// [M] 实用函数 | Useful functions`);
         lines.push(``);
 
         // getMTR3TransferList
@@ -4955,7 +4955,7 @@ https://space.bilibili.com/104383166
             ? '確認電子螢幕闊' + W + '像素，高' + H + '像素？\n程式碼只在SSD1306單色電子螢幕測試過，不保證其它螢幕可用。\n\n所有圖形會合併至同一圖層，暫不可分離；\n所有圖形除純黑和透明部份外，一律顯示為白色；\n背景和可變內容將不會導出。\n\n如果螢幕畫面異常，請嘗試調校像素渲染方向及次序。'
             : currentLang === 'zhs'
               ? '确认电显宽' + W + '像素，高' + H + '像素？\n代码只在SSD1306单色电显测试过，不保证其它电显可用。\n\n所有图形会合并到单一图层，暂不支持拆分图形；\n所有图形除纯黑和透明部份外，一律显示为白色；\n背景和可变内容将不会导出。\n\n如果电显画面异常，请尝试调整像素渲染方向和顺序。'
-              : 'Confirm your LCD is ' + W + ' pixels wide and ' + H + ' pixels tall?\n\nWe only tested in SSD1306 monochrome display.\n\nAll graphics will be merged to a single layer.\nEverything will be white except from pure black and transparent parts.\nBackground and variable content will not be exported.\n\nIf the screen looks distorted, try adjusting the pixel direction and order in the export menu.'
+              : 'Confirm your LCD is ' + W + ' pixels wide and ' + H + ' pixels tall?\n\nWe only tested in SSD1306 monochrome display.\n\nAll graphics will be merged to a single layer.\nEverything will be white except from pure black and transparent parts.\nBackground and dynamic content will not be exported.\n\nIf the screen looks distorted, try adjusting the pixel direction and order in the export menu.'
         )) return;
 
         const isWhite = c => {
